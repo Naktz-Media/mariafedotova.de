@@ -14,8 +14,8 @@ const LANGNAME = { de: 'Deutsch', en: 'English', ru: 'Русский' }
 const PAGES = ['startseite', 'ueber-mich', 'paartherapie', 'kontakt', 'erstgespraech', 'danke', 'impressum', 'datenschutz']
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-// Schlüsselwörter der sechs Punkte, auf dem Handy farbig angestrichen
-const mark = (s, k) => { if (!s.includes(k)) throw Error('Schlüsselwort fehlt: ' + k); return s.replace(k, `<span class="key">${k}</span>`) }
+// Schlüsselwörter der sechs Punkte, auf dem Handy etwas kräftiger; .nb hält die letzten zwei Wörter zusammen
+const mark = (s, k) => { if (!s.includes(k)) throw Error('Schlüsselwort fehlt: ' + k); return s.replace(k, `<span class="key">${k}</span>`).replace(/ (?=[^ <>]*(<\/span>)?[^ <>]*$)/, '<span class="nb"> </span>') }
 const inline = s => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 const plain = s => s.replace(/\*\*/g, '')
 
