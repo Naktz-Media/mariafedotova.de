@@ -36,7 +36,7 @@ Fotos, Logo und Texte gehören Maria Fedotova bzw. den jeweiligen Urhebern. Kein
 - `paar-gespraech`: https://www.pexels.com/photo/4045744/
 
 Alle anderen Fotos in `img/` sind echte Fotos von Maria aus `assets/maria`. Generierte Bilder werden nicht verwendet. Schriften: Playfair Display und Onest (OFL, Lizenzen in `fonts/`).
-Das Foto auf dem ersten Bildschirm ist `assets/maria/portrait-blazer-orange.png`: das gelieferte `portrait-blazer.webp` mit orangem Hintergrund aus LetzAI (Nano Banana 3); das Gesicht ist unverändert aus dem Original.
+Das Foto auf dem ersten Bildschirm ist `assets/maria/portrait-blazer-orange.png`: das gelieferte `portrait-blazer.webp` mit hellem orangem Hintergrund (LetzAI, Nano Banana 3, danach aufgehellt); das Gesicht ist unverändert aus dem Original.
 
 ## Bilder der alten Website
 
