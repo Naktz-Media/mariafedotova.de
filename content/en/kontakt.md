@@ -1,6 +1,6 @@
 ---
 title: "Contact | Gestalt Therapy Cologne | Maria Fedotova"
-description: "Kontaktiere mich für ein Erstgespräch. Praxis für Gestalttherapie und psychotherapeutische Begleitung in Köln, Leverkusen und online. Ich freue mich darauf, dich kennenzulernen."
+description: "Get in touch to arrange an initial consultation. Practice for Gestalt therapy and psychotherapeutic support in Cologne, Leverkusen and online. I look forward to getting to know you."
 url: https://mariafedotova.de/en/contact/
 robots: index, follow
 ---

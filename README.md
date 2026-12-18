@@ -1,6 +1,16 @@
 # mariafedotova.de
 
-Neue Website für Maria Fedotova, Gestalttherapeutin in Köln. Noch kein Design: Das Repo enthält bisher die Inhalte der alten Website (Stand 18.12.2026).
+Website für Maria Fedotova, Gestalttherapeutin in Köln. Statische Seiten in Deutsch, Englisch und Russisch, ohne Framework und ohne Cookies. Die Adressen der alten Website bleiben gleich.
+
+## Ändern und bauen
+
+Texte in `content/` oder `tools/texte.mjs` ändern, dann `node tools/build.mjs`. Die HTML-Dateien werden dabei neu geschrieben, also nicht von Hand bearbeiten. Aussehen: `css/site.css`, Verhalten: `js/site.js`.
+
+Vorschau: `python -m http.server 5180`, dann http://localhost:5180 öffnen.
+
+Das Kontaktformular hat keinen Server: Es öffnet das E-Mail-Programm mit der fertigen Nachricht.
+
+## Inhalte
 
 - `content/site.json`: Name, Kontakt, Angebote, alte URLs, Farben und Schriften
 - `content/de`, `content/en`, `content/ru`: alle Seitentexte in drei Sprachen, mit SEO-Titel und Beschreibung
@@ -10,7 +20,21 @@ Nicht übernommen: Platzhalterseiten der alten Vorlage (Angebot, Video, Links, L
 
 Fotos, Logo und Texte gehören Maria Fedotova bzw. den jeweiligen Urhebern. Keine freie Lizenz.
 
-## Bilder
+## Fotos von Pexels (in `img/`)
+
+- `wasser`: https://www.pexels.com/photo/8025870/
+- `haende`: https://www.pexels.com/photo/8260575/
+- `schritt-1`: https://www.pexels.com/photo/3771117/
+- `schritt-2`: https://www.pexels.com/photo/6633771/
+- `schritt-3`: https://www.pexels.com/photo/33806673/
+- `schritt-4`: https://www.pexels.com/photo/7991784/
+- `schritt-5`: https://www.pexels.com/photo/36314201/
+- `paar-strand`: https://www.pexels.com/photo/6075215/
+- `paar-gespraech`: https://www.pexels.com/photo/4045744/
+
+Alle anderen Fotos in `img/` sind echte Fotos von Maria aus `assets/maria`. Generierte Bilder werden nicht verwendet. Schriften: Playfair Display und Onest (OFL, Lizenzen in `fonts/`).
+
+## Bilder der alten Website
 
 | Datei | Größe | Name auf der alten Website |
 |---|---|---|

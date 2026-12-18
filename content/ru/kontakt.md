@@ -1,6 +1,6 @@
 ---
 title: "Контакты | Гештальт-терапия в Кёльне | Мария Федотова"
-description: "Kontaktiere mich für ein Erstgespräch. Praxis für Gestalttherapie und psychotherapeutische Begleitung in Köln, Leverkusen und online. Ich freue mich darauf, dich kennenzulernen."
+description: "Напиши мне, чтобы договориться о первой консультации. Гештальт-терапия и психотерапевтическое сопровождение в Кёльне, Леверкузене и онлайн. Буду рада знакомству."
 url: https://mariafedotova.de/ru/kontakty/
 robots: index, follow
 ---

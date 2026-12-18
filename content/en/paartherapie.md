@@ -121,9 +121,9 @@ J.
 
 ##### Couples Therapy
 
-It has been a pleasure to work with Maria. I’ve felt supported not only by her empathy and presence but also by her hands-on approach to therapy. I really appreciate how responsive she is whenever I need to schedule an appointment. It gives me a strong sense of reliability and care.
+We really enjoyed working with Maria. We felt comfortable from the very first meetings: Maria creates trust, so we were not afraid to open up, to talk about our feelings or to worry about saying something “wrong” or inappropriate.
 
-What has been most helpful for me is the way Maria integrates theory with tools that I can actually use in my daily life. One area we’ve worked on is bodily awareness of my emotions, and I’ve found her guidance here to be very valuable. These sessions have helped me better understand and regulate what I’m feeling, which has had a direct impact on my overall well-being.
+We particularly liked the way Maria works. The exercises and techniques we did during the sessions, and still use in everyday life, helped us a great deal and continue to do so today. They allowed us to look at many situations and problems from a different perspective and to notice things we had not been aware of before. What has stayed with us most is the work with the “empty chair”, the work with the inner child and the exercise of describing our own feelings in the moment. All of this helped us to understand our feelings and motives better and to look at situations more deeply.
 
 Since our sessions, we understand ourselves and each other better. We have learnt to recognise what lies behind our reactions and to discuss difficult topics more calmly. Thank you, Maria, for your professionalism, your empathetic support and the warm atmosphere you create!
 
