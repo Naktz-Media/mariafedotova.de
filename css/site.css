@@ -43,6 +43,7 @@ section{padding-block:var(--gap);position:relative}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:16px}
 .logo{display:block;flex:none}
 .logo img{width:176px;border-radius:0}
+@media (min-width:1300px){.logo img{width:204px}}
 .menu{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px)}
 .menu nav{display:flex;gap:clamp(14px,1.9vw,30px)}
 .menu nav a,.langs a{text-decoration:none;font-size:15.5px;padding:8px 0;border-bottom:2px solid transparent}

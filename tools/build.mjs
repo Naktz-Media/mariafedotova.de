@@ -95,7 +95,7 @@ const R = {
     const aboutPs = ab[1].b.filter(b => b.t === 'p' && !isStrong(b))
     const [qt, qa] = plain(q.s).split(' / ')
     return `${hero(c, `<h1>${inline(sec[0].h)}<br>${inline(sec[1].h)}</h1>
-<p class="lead">${inline(sec[2].h.replace(/ \/ /g, ' '))}</p><p>${u.who}</p>${btn(c)}`, c.img('maria-blazer', 700, 1062, 1062, 864, u.alt.blazer, HALF, FIRST))}
+<p class="lead">${inline(sec[2].h.replace(/ \/ /g, ' '))}</p><p>${u.who}</p>${btn(c)}`, c.img('maria-orange', 700, 1062, 1062, 864, u.alt.blazer, HALF, FIRST))}
 
 <section aria-labelledby="verlieren"><div class="wrap"><div class="split"><div>
 <h2 id="verlieren">${inline(sec[6].h)}</h2><p>${inline(lose[0].s)}</p>
@@ -184,7 +184,7 @@ function layout(c, body) {
   const cur = p => p === page ? ' aria-current="page"' : ''
   const other = nf ? 'startseite' : page, homeHref = nf ? '/' : href('startseite')
   const nav = [['startseite', u.home], ['ueber-mich', u.about], ['paartherapie', u.couples], ['kontakt', u.contact]]
-  const logo = o => `<a class="logo" href="${homeHref}"><img src="${up}img/logo.svg" width="1180" height="430" alt="Maria Fedotova, ${u.home}"${o}></a>`
+  const logo = o => `<a class="logo" href="${homeHref}"><img src="${up}img/logo.svg" width="1190" height="326" alt="Maria Fedotova, ${u.home}"${o}></a>`
   const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Maria Fedotova, Gestalttherapie', url: ORIGIN + '/', image: ORIGIN + '/img/og.jpg', email: MAIL, telephone: PHONE, address: { '@type': 'PostalAddress', streetAddress: 'Elisabeth-Breuer-Straße 6', postalCode: '51065', addressLocality: 'Köln', addressCountry: 'DE' }, areaServed: ['Köln', 'Leverkusen'], knowsLanguage: LANGS }
   const seo = index ? `<link rel="canonical" href="${url}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + pathOf(l, page)}">`).join('\n')}

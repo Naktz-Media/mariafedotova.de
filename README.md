@@ -19,7 +19,7 @@ Das Kontaktformular hat keinen Server: Es öffnet das E-Mail-Programm mit der fe
 
 Nicht übernommen: Platzhalterseiten der alten Vorlage (Angebot, Video, Links, Landingpage) und deren Beispielbilder.
 
-`assets/logo/logo.svg` ist die überarbeitete Fassung des Logos (gleiches Muster, gleiche Farben, sauber ausgerichtet), `logo-original.svg` und `logo-maria-fedotova.jpg` sind die ursprüngliche.
+`assets/logo/logo.svg` ist die überarbeitete Fassung des Logos (fünf Wellen laufen zu der Linie zusammen, die den Namen trägt), `logo-original.svg` und `logo-maria-fedotova.jpg` sind die ursprüngliche.
 
 Fotos, Logo und Texte gehören Maria Fedotova bzw. den jeweiligen Urhebern. Keine freie Lizenz.
 
@@ -36,7 +36,7 @@ Fotos, Logo und Texte gehören Maria Fedotova bzw. den jeweiligen Urhebern. Kein
 - `paar-gespraech`: https://www.pexels.com/photo/4045744/
 
 Alle anderen Fotos in `img/` sind echte Fotos von Maria aus `assets/maria`. Generierte Bilder werden nicht verwendet. Schriften: Playfair Display und Onest (OFL, Lizenzen in `fonts/`).
-Das Foto auf dem ersten Bildschirm ist `assets/maria/portrait-blazer.webp` (1062×867, vom Auftraggeber geliefert).
+Das Foto auf dem ersten Bildschirm ist `assets/maria/portrait-blazer-orange.png`: das gelieferte `portrait-blazer.webp` mit orangem Hintergrund aus LetzAI (Nano Banana 3); das Gesicht ist unverändert aus dem Original.
 
 ## Bilder der alten Website
 
