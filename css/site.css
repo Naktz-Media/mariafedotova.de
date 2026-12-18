@@ -266,15 +266,18 @@ section{padding-block:var(--gap);position:relative}
   .hero-form .split{gap:26px}
   .hero-form .split>div>img{margin-top:20px;aspect-ratio:16/9}
 
-  /* Anzeichen als Farbkacheln */
+  /* Anzeichen als offene Liste, Zahl links */
   .split{gap:26px}
-  .signs:not(.wide){gap:10px;margin-top:20px}
-  .signs:not(.wide) li{background:var(--t-soft);border-radius:var(--r);padding:14px 14px 16px;font-size:16px;line-height:1.42}
-  .signs:not(.wide) li:is(:nth-child(4n+2),:nth-child(4n+3)){background:var(--a-soft)}
-  .signs:not(.wide) li::before{font-size:19px;margin-bottom:8px}
-  .pair{gap:10px}
-  .pair img{aspect-ratio:3/2}
-  .pair img:last-child{margin-top:0}
+  .signs:not(.wide){grid-template-columns:1fr;gap:18px;margin-top:22px}
+  .signs:not(.wide) li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 16px;align-items:start;line-height:1.5}
+  .signs:not(.wide) li::before{font-size:21px;margin:0}
+  /* Wasser randlos mit Wellenkanten, die Hände liegen darüber */
+  .pair{display:block;position:relative;margin:6px -20px 0;padding-bottom:64px}
+  .pair img:first-child{border-radius:0;aspect-ratio:390/270}
+  .pair::before,.pair::after{content:"";position:absolute;left:0;right:0;height:40px;z-index:1}
+  .pair::before{top:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V20C330 2 270 2 200 18S70 34 0 14Z' fill='%23fff'/%3E%3Cpath d='M0 14C70 34 130 34 200 18S330 2 390 20' fill='none' stroke='%232FDCC8' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .pair::after{bottom:63px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V24C60 6 120 4 190 20S320 38 390 16V40Z' fill='%23fff'/%3E%3Cpath d='M0 24C60 6 120 4 190 20S320 38 390 16' fill='none' stroke='%23F8AB0F' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .pair img:last-child{position:absolute;right:20px;bottom:0;z-index:2;width:54%;margin:0;aspect-ratio:4/3;border:6px solid #fff;border-radius:20px}
   .drift{margin-top:34px;gap:12px}
   .fold-b{min-height:44px;margin-top:-4px}
   .quali+.fold-b{justify-self:start;margin-top:-34px}

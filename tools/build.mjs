@@ -108,7 +108,7 @@ const R = {
 <section aria-labelledby="verlieren"><div class="wrap"><div class="split"><div>
 <h2 id="verlieren">${inline(sec[6].h)}</h2><p>${inline(lose[0].s)}</p>
 <ol class="signs">${signs.slice(0, -1).map(b => `<li>${inline(b.s)}</li>`).join('')}</ol></div>
-<div class="pair">${c.img('wasser', 500, 1000, 1000, 750, u.alt.water, '(max-width:860px) 46vw, 24vw')}${c.img('haende', 500, 1000, 1000, 750, u.alt.hands, '(max-width:860px) 46vw, 24vw')}</div></div>
+<div class="pair">${c.img('wasser', 500, 1000, 1000, 750, u.alt.water, '(max-width:600px) 100vw, (max-width:860px) 46vw, 24vw')}${c.img('haende', 500, 1000, 1000, 750, u.alt.hands, '(max-width:600px) 54vw, (max-width:860px) 46vw, 24vw')}</div></div>
 <div class="drift"><div><p class="lead">${inline(signs.at(-1).s)}</p><h3>${inline(plain(lose[si].s))}</h3></div><div${fold(c, 1)}>${after.map(P).join('')}<p class="point">${inline(plain(end.s))}</p></div></div></div></section>
 
 <section class="band band-a" aria-label="Fritz Perls">${bandLines}<div class="wrap narrow center"><blockquote class="perls"><p lang="en">“${esc(qt.replace(/^[„“"]+|[“”"]+$/g, ''))}”</p><footer>${esc(qa.replace(/^— /, ''))}</footer></blockquote></div></section>
