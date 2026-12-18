@@ -117,7 +117,7 @@ const R = {
 <h2 id="arbeiten">${inline(work.h)}</h2>${work.b.map(P).join('')}</div></div></section>
 
 <section class="steps-sec" aria-labelledby="schritte"><div class="wrap"><h2 id="schritte" class="center">${inline(steps.h)}</h2>
-<ol class="steps">${g.map((s, i) => `<li><h3>${inline(s.h)}</h3>${c.img('schritt-' + (i + 1), 400, 800, 800, 533, u.alt.steps[i], '(max-width:600px) 92vw, (max-width:1180px) 46vw, 18vw')}${s.p.map(P).join('')}</li>`).join('')}</ol></div></section>
+<ol class="steps">${g.map((s, i) => `<li><h3>${inline(s.h)}</h3>${c.img(['schritt-1', 'schritt-2', 'grenzen', 'beziehungen', 'schritt-5'][i], 400, 800, 800, 533, u.alt.steps[i], '(max-width:600px) 92vw, (max-width:1180px) 46vw, 18vw')}${s.p.map(P).join('')}</li>`).join('')}</ol></div></section>
 
 <section class="tint-a" aria-labelledby="angebot"><div class="wrap"><h2 id="angebot" class="center">${u.offer}</h2><p class="center sub">${u.offerSub}</p>
 <div class="offers">${u.offers.map(([h, p], i) => `<article><h3>${h}</h3><p>${p}</p><a href="${c.href(['erstgespraech', 'paartherapie', 'kontakt'][i])}">${[u.cta, u.couplesLink, u.ask][i]}</a></article>`).join('')}</div></div></section>
