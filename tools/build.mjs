@@ -1,5 +1,6 @@
 // Baut alle Seiten aus content/ nach index.html, en/, ru/ …  Aufruf: node tools/build.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { UI } from './texte.mjs'
@@ -64,6 +65,8 @@ const btn = c => `<a class="btn" href="${c.href('erstgespraech')}">${c.u.cta}</a
 const hero = (c, text, pic) => `<section class="hero${c.page === 'startseite' ? '' : ' hero-in'}">${heroLines}<div class="wrap hero-grid"><div class="hero-text">${text}</div><div class="hero-pic">${pic}</div></div></section>`
 
 // Google-Rezensionen: auf Deutsch im Original, sonst übersetzt und als Übersetzung gekennzeichnet
+// Kurzer Fingerabdruck, damit Browser nach jeder Änderung die neue Datei laden
+const V = f => createHash('sha1').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8)
 const REV = JSON.parse(readFileSync(join(ROOT, 'content/google-bewertungen.json'), 'utf8'))
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>'
 const more = (c, id) => `<button class="more" type="button" aria-expanded="false" aria-controls="${id}" data-more="${c.u.more}" data-less="${c.u.less}" hidden>${c.u.more}</button>`
@@ -188,7 +191,7 @@ function layout(c, body) {
   const cur = p => p === page ? ' aria-current="page"' : ''
   const other = nf ? 'startseite' : page, homeHref = nf ? '/' : href('startseite')
   const nav = [['startseite', u.home], ['ueber-mich', u.about], ['paartherapie', u.couples], ['kontakt', u.contact]]
-  const logo = (o, f = 'logo.svg" width="2032" height="560') => `<a class="logo" href="${homeHref}"><img src="${up}img/${f}" alt="Maria Fedotova, ${u.home}"${o}></a>`
+  const logo = (o, f = `logo.svg?v=${V('img/logo.svg')}" width="2032" height="560`) => `<a class="logo" href="${homeHref}"><img src="${up}img/${f}" alt="Maria Fedotova, ${u.home}"${o}></a>`
   const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Maria Fedotova, Gestalttherapie', url: ORIGIN + '/', image: ORIGIN + '/img/og.jpg', email: MAIL, telephone: PHONE, address: { '@type': 'PostalAddress', streetAddress: 'Elisabeth-Breuer-Straße 6', postalCode: '51065', addressLocality: 'Köln', addressCountry: 'DE' }, areaServed: ['Köln', 'Leverkusen'], knowsLanguage: LANGS }
   const seo = index ? `<link rel="canonical" href="${url}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + pathOf(l, page)}">`).join('\n')}
@@ -203,8 +206,8 @@ ${meta.description ? `<meta name="description" content="${esc(meta.description)}
 <meta name="theme-color" content="#E4FAF7">
 <link rel="icon" href="${up}img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${up}fonts/playfair-display-${lang === 'ru' ? 'cyrillic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}css/site.css">
-<script src="${up}js/site.js" defer></script>${page === 'startseite' ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
+<link rel="stylesheet" href="${up}css/site.css?v=${V('css/site.css')}">
+<script src="${up}js/site.js?v=${V('js/site.js')}" defer></script>${page === 'startseite' ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#inhalt">${u.skip}</a>

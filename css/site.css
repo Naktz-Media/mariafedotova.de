@@ -42,7 +42,9 @@ section{padding-block:var(--gap);position:relative}
 .head{background:#fff;position:relative;z-index:20}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:16px}
 .logo{display:block;flex:none}
-.logo img{width:164px;border-radius:0}
+.logo img{width:146px;border-radius:0}
+/* Der Name, nicht das ganze Zeichen, steht auf einer Höhe mit dem Menütext */
+.head .logo img{transform:translateY(22%)}
 .menu{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px)}
 .menu nav{display:flex;gap:clamp(14px,1.9vw,30px)}
 .menu nav a,.langs a{text-decoration:none;font-size:15.5px;padding:8px 0;border-bottom:2px solid transparent}
@@ -231,7 +233,7 @@ section{padding-block:var(--gap);position:relative}
   .voice{grid-template-columns:1fr}
   .voice figcaption{display:flex;align-items:center;gap:16px;margin-bottom:6px}
   .voice .by{margin:0}
-  .logo img{width:150px}
+  .logo img{width:140px}
   .btn:not(.btn-line){width:100%}
   .steps{grid-template-columns:1fr;gap:44px}
   .steps li:nth-child(n){grid-column:auto;grid-row:auto;display:block}
