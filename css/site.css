@@ -196,6 +196,7 @@ section{padding-block:var(--gap);position:relative}
 /* Bewegung */
 @media (prefers-reduced-motion:no-preference){
   .js .rv{opacity:0;transform:translateY(24px)}
+  .js .rv .key{background-size:0 .34em}.js .rv.in .key{background-size:100% .34em;transition:background-size .9s cubic-bezier(.4,0,.2,1) .45s}
   .js .rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),background .2s,border-color .2s;transition-delay:var(--d,0ms),var(--d,0ms),0s,0s}
   .js .lines{clip-path:inset(0 100% 0 0)}
   .js .lines.in{clip-path:inset(0);transition:clip-path 2.4s cubic-bezier(.4,.1,.2,1) .2s}
@@ -290,11 +291,13 @@ section{padding-block:var(--gap);position:relative}
 
   /* Anzeichen als offene Liste, Zahl links */
   .split{gap:26px}
-  .signs:not(.wide){grid-template-columns:1fr;gap:18px;margin-top:22px}
-  .signs:not(.wide) li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 16px;align-items:start;line-height:1.5}
-  .signs:not(.wide) li::before{font-size:21px;margin:0}
+  .signs:not(.wide){grid-template-columns:1fr;gap:24px;margin-top:26px}
+  .signs:not(.wide) li{position:relative;padding-left:46px;font:500 23px/1.36 var(--serif);text-wrap:balance;hyphens:manual}
+  .signs:not(.wide) li::before{position:absolute;left:0;top:.5em;font:600 15px/1 var(--sans);border:0;margin:0;padding:0}
+  .key{--k:var(--a);font-weight:700;background:linear-gradient(var(--k),var(--k)) 0 88%/100% .34em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .signs li:nth-child(even) .key{--k:var(--t)}
   /* Wasser randlos mit Wellenkanten, die Hände liegen darüber */
-  .pair{display:block;position:relative;margin:6px -20px 0;padding-bottom:64px}
+  .pair{display:block;position:relative;margin:6px calc(50% - 50vw) 0;padding-bottom:64px}
   .pair img:first-child{border-radius:0;aspect-ratio:390/270}
   .pair::before,.pair::after{content:"";position:absolute;left:0;right:0;height:40px;z-index:1}
   .pair::before{top:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V20C330 2 270 2 200 18S70 34 0 14Z' fill='%23fff'/%3E%3Cpath d='M0 14C70 34 130 34 200 18S330 2 390 20' fill='none' stroke='%232FDCC8' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
