@@ -22,6 +22,42 @@
     })
   })
 
+  // Handy: lange Texte zum Aufklappen, Punkte unter den Karten zum Wischen, Leiste am unteren Rand
+  const mq = matchMedia('(max-width:600px)')
+  let undo = []
+  const phone = () => {
+    undo.forEach(f => f()); undo = []
+    if (!mq.matches) return
+    d.querySelectorAll('[data-fold]').forEach(x => {
+      const rest = [...x.children].slice(+x.dataset.fold).filter(e => !e.matches('.btn'))
+      if (rest.length < 2 && !(rest[0]?.textContent.length > 200)) return
+      const t = d.createElement('button')
+      t.type = 'button'; t.className = 'more fold-b'
+      const set = o => { rest.forEach(e => { e.hidden = !o }); t.setAttribute('aria-expanded', o); t.textContent = o ? x.dataset.less : x.dataset.more }
+      t.addEventListener('click', () => { const o = rest[0].hidden; set(o); if (!o && x.getBoundingClientRect().top < 0) x.scrollIntoView() })
+      set(false);
+      (x.matches('ul') ? x : rest.at(-1)).after(t)
+      undo.push(() => { t.remove(); rest.forEach(e => { e.hidden = false }) })
+    })
+    d.querySelectorAll('.steps,.greviews,.voices,.quotes,.signs.wide').forEach(x => {
+      const p = d.createElement('div'), n = x.children.length, had = x.hasAttribute('tabindex')
+      p.className = 'dots'; p.setAttribute('aria-hidden', 'true')
+      p.innerHTML = '<i></i>'.repeat(n)
+      const on = () => { const k = Math.round(x.scrollLeft / Math.max(1, x.scrollWidth - x.clientWidth) * (n - 1)); [...p.children].forEach((i, j) => i.classList.toggle('on', j === k)) }
+      x.addEventListener('scroll', on, { passive: true }); on()
+      if (!had) x.tabIndex = 0
+      x.after(p)
+      undo.push(() => { p.remove(); x.removeEventListener('scroll', on); if (!had) x.removeAttribute('tabindex') })
+    })
+  }
+  phone(); mq.addEventListener('change', phone)
+  const bar = d.querySelector('.bar')
+  if (bar && 'IntersectionObserver' in window) {
+    const seen = new Set()
+    const io = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); bar.classList.toggle('on', !seen.size) })
+    d.querySelectorAll('.hero,.band-t:has(.btn),.foot').forEach(x => io.observe(x))
+  }
+
   // Inhalte beim Scrollen einblenden, Wellen zeichnen
   const items = [...d.querySelectorAll('main section:not(.legal) :is(h1,h2,h3,p,img,.btn,.form,li,article:not(.gr),.quote,.voice,.greviews)')].filter(x => !x.parentElement.closest('li,article,.quote,.voice,.form,.greviews'))
   items.forEach(x => { x.classList.add('rv'); x.style.setProperty('--d', Math.min([...x.parentElement.children].indexOf(x), 5) * 80 + 'ms') })

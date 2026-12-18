@@ -70,6 +70,8 @@ const V = f => createHash('sha1').update(readFileSync(join(ROOT, f))).digest('he
 const REV = JSON.parse(readFileSync(join(ROOT, 'content/google-bewertungen.json'), 'utf8'))
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>'
 const more = (c, id) => `<button class="more" type="button" aria-expanded="false" aria-controls="${id}" data-more="${c.u.more}" data-less="${c.u.less}" hidden>${c.u.more}</button>`
+// Auf dem Handy bleiben nur die ersten n Teile offen, der Rest klappt auf (js/site.js)
+const fold = (c, n) => ` data-fold="${n}" data-more="${c.u.read}" data-less="${c.u.less}"`
 const google = (c, sec) => `<section class="tint-t" aria-labelledby="stimmen"><div class="wrap">
 <h2 id="stimmen" class="center">${inline(sec.h)}</h2><p class="center sub">${c.u.google}</p>
 <div class="greviews" role="group" tabindex="0" aria-label="${c.u.google}">${REV.map((r, i) => {
@@ -86,7 +88,7 @@ const quotes = (c, sec, bg) => `<section class="${bg}" aria-labelledby="stimmen"
 <h2 id="stimmen" class="center">${inline(sec.h)}</h2>
 <div class="quotes">${voices(c, sec)}</div></div></section>`
 const stories = (c, sec) => `<section aria-labelledby="erfahrungen"><div class="wrap stories"><h2 id="erfahrungen">${c.u.stories}</h2><div class="voices">${voices(c, sec, true)}</div></div></section>`
-const ctaBand = (c, s) => `<section class="band band-t" aria-labelledby="start">${bandLines}<div class="wrap narrow center">
+const ctaBand = (c, s) => `<section class="band band-t" aria-labelledby="start">${bandLines}<div class="wrap narrow center"${fold(c, 2)}>
 <h2 id="start">${inline(s.h)}</h2>${s.b.filter(b => b.t === 'p' && !b.s.startsWith('[')).map(P).join('')}${btn(c)}</div></section>`
 
 const R = {
@@ -107,11 +109,11 @@ const R = {
 <h2 id="verlieren">${inline(sec[6].h)}</h2><p>${inline(lose[0].s)}</p>
 <ol class="signs">${signs.slice(0, -1).map(b => `<li>${inline(b.s)}</li>`).join('')}</ol></div>
 <div class="pair">${c.img('wasser', 500, 1000, 1000, 750, u.alt.water, '(max-width:860px) 46vw, 24vw')}${c.img('haende', 500, 1000, 1000, 750, u.alt.hands, '(max-width:860px) 46vw, 24vw')}</div></div>
-<div class="drift"><div><p class="lead">${inline(signs.at(-1).s)}</p><h3>${inline(plain(lose[si].s))}</h3></div><div>${after.map(P).join('')}<p class="point">${inline(plain(end.s))}</p></div></div></div></section>
+<div class="drift"><div><p class="lead">${inline(signs.at(-1).s)}</p><h3>${inline(plain(lose[si].s))}</h3></div><div${fold(c, 1)}>${after.map(P).join('')}<p class="point">${inline(plain(end.s))}</p></div></div></div></section>
 
 <section class="band band-a" aria-label="Fritz Perls">${bandLines}<div class="wrap narrow center"><blockquote class="perls"><p lang="en">“${esc(qt.replace(/^[„“"]+|[“”"]+$/g, ''))}”</p><footer>${esc(qa.replace(/^— /, ''))}</footer></blockquote></div></section>
 
-<section aria-labelledby="arbeiten"><div class="wrap split work"><div>${c.img('maria-sitzend', 600, 1200, 1200, 1500, u.alt.sitzend, '(max-width:860px) 92vw, 40vw')}</div><div>
+<section aria-labelledby="arbeiten"><div class="wrap split work"><div>${c.img('maria-sitzend', 600, 1200, 1200, 1500, u.alt.sitzend, '(max-width:860px) 92vw, 40vw')}</div><div${fold(c, 3)}>
 <h2 id="arbeiten">${inline(work.h)}</h2>${work.b.map(P).join('')}</div></div></section>
 
 <section class="steps-sec" aria-labelledby="schritte"><div class="wrap"><h2 id="schritte" class="center">${inline(steps.h)}</h2>
@@ -120,7 +122,7 @@ const R = {
 <section class="tint-a" aria-labelledby="angebot"><div class="wrap"><h2 id="angebot" class="center">${u.offer}</h2><p class="center sub">${u.offerSub}</p>
 <div class="offers">${u.offers.map(([h, p], i) => `<article><h3>${h}</h3><p>${p}</p><a href="${c.href(['erstgespraech', 'paartherapie', 'kontakt'][i])}">${[u.cta, u.couplesLink, u.ask][i]}</a></article>`).join('')}</div></div></section>
 
-<section aria-labelledby="ueber"><div class="wrap split"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h)}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
+<section aria-labelledby="ueber"><div class="wrap split me"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h)}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
 <div>${c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF)}</div></div></section>
 ${google(c, sec[10])}
 ${stories(c, sec[10])}
@@ -131,10 +133,10 @@ ${ctaBand(c, sec[9])}`
     const st = sec[1].b, body = st.slice(0, -1), half = body.findIndex((b, i) => i > 7 && isStrong(b)) + 1
     const pt = b => isStrong(b) ? `<p class="point">${inline(plain(b.s))}</p>` : P(b)
     return `${hero(c, `<h1>${inline(sec[0].h.split(' – ')[0])}</h1><p class="lead">${inline(sec[1].h)}</p>`, c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF, FIRST))}
-<section aria-label="${u.about}"><div class="wrap story"><div class="prose">${body.slice(0, half).map(pt).join('')}</div><div class="side">${c.img('maria-feld', 600, 1000, 1000, 800, u.alt.feld, HALF)}</div></div>
-<div class="wrap story"><div class="side">${c.img('maria-profil', 600, 1000, 1000, 800, u.alt.profil, HALF)}</div><div class="prose">${body.slice(half).map(pt).join('')}</div></div></section>
+<section aria-label="${u.about}"><div class="wrap story"><div class="prose"${fold(c, 3)}>${body.slice(0, half).map(pt).join('')}</div><div class="side">${c.img('maria-feld', 600, 1000, 1000, 800, u.alt.feld, HALF)}</div></div>
+<div class="wrap story"><div class="side">${c.img('maria-profil', 600, 1000, 1000, 800, u.alt.profil, HALF)}</div><div class="prose"${fold(c, 3)}>${body.slice(half).map(pt).join('')}</div></div></section>
 <section class="band band-a" aria-label="Motto">${bandLines}<div class="wrap narrow center"><blockquote class="perls"><p>${inline(st.at(-1).s)}</p></blockquote></div></section>
-<section aria-labelledby="quali"><div class="wrap split top"><div><h2 id="quali">${inline(sec[2].h)}</h2>${sec[2].b.filter(b => b.t === 'p').map(P).join('')}</div><ul class="quali">${sec[2].b.filter(b => b.t === 'li').map(b => `<li>${inline(b.s)}</li>`).join('')}</ul></div></section>
+<section aria-labelledby="quali"><div class="wrap split top"><div><h2 id="quali">${inline(sec[2].h)}</h2>${sec[2].b.filter(b => b.t === 'p').map(P).join('')}</div><ul class="quali"${fold(c, 4)}>${sec[2].b.filter(b => b.t === 'li').map(b => `<li>${inline(b.s)}</li>`).join('')}</ul></div></section>
 ${ctaBand(c, sec[3])}`
   },
   paartherapie(c) {
@@ -143,12 +145,12 @@ ${ctaBand(c, sec[3])}`
     const lb = lose.b, si = lb.findIndex(isStrong)
     const sb = strain.b, prayer = sb.filter(b => b.t === 'h' && b.l === 3), g = groups(sb.filter(b => !prayer.includes(b))), tail = g.at(-1).p.splice(1)
     return `${hero(c, `<h1>${inline(sec[0].h)}</h1><p class="lead">${inline(sec[1].h.replace(/ \/ /g, ' '))}</p>${btn(c)}`, c.img('paar-strand', 700, 1400, 1400, 933, u.alt.beach, HALF, FIRST))}
-<section aria-labelledby="kontaktzu"><div class="wrap"><div class="split top"><h2 id="kontaktzu">${inline(lose.h)}</h2><div>${lb.slice(0, si).map(P).join('')}</div></div>
-<div class="drift"><h3>${inline(plain(lb[si].s))}</h3><div>${lb.slice(si + 1, -1).map(P).join('')}<p class="point">${inline(plain(lb.at(-1).s))}</p></div></div></div></section>
+<section aria-labelledby="kontaktzu"><div class="wrap"><div class="split top"><h2 id="kontaktzu">${inline(lose.h)}</h2><div${fold(c, 2)}>${lb.slice(0, si).map(P).join('')}</div></div>
+<div class="drift"><h3>${inline(plain(lb[si].s))}</h3><div${fold(c, 1)}>${lb.slice(si + 1, -1).map(P).join('')}<p class="point">${inline(plain(lb.at(-1).s))}</p></div></div></div></section>
 <section class="tint-a" aria-labelledby="belasten"><div class="wrap"><h2 id="belasten">${inline(strain.h)}</h2><ol class="signs wide">${g.map(s => `<li><h3>${inline(s.h)}</h3>${s.p.map(P).join('')}</li>`).join('')}</ol><div class="two">${tail.map(P).join('')}</div></div></section>
 <section class="band band-t" aria-label="Fritz Perls">${bandLines}<div class="wrap narrow center"><blockquote class="prayer"><p>${inline(prayer[0].s).replace(/ \/ /g, '<br>')}</p><footer>${inline(prayer[1].s.replace(/^[–—-] /, ''))}</footer></blockquote></div></section>
-<section aria-labelledby="arbeiten"><div class="wrap split"><div>${c.img('paar-gespraech', 700, 1400, 1400, 933, u.alt.talk, HALF)}</div><div><h2 id="arbeiten">${inline(work.h)}</h2>${work.b.map(P).join('')}<h3>${inline(langs.h)}</h3>${langs.b.map(P).join('')}</div></div></section>
-<section class="tint-t" aria-labelledby="warum"><div class="wrap split"><div><h2 id="warum">${inline(why.h)}</h2>${why.b.map(P).join('')}</div><div>${c.img('maria-profil', 600, 1000, 1000, 800, u.alt.profil, HALF)}</div></div></section>
+<section aria-labelledby="arbeiten"><div class="wrap split"><div>${c.img('paar-gespraech', 700, 1400, 1400, 933, u.alt.talk, HALF)}</div><div${fold(c, 3)}><h2 id="arbeiten">${inline(work.h)}</h2>${work.b.map(P).join('')}<h3>${inline(langs.h)}</h3>${langs.b.map(P).join('')}</div></div></section>
+<section class="tint-t" aria-labelledby="warum"><div class="wrap split"><div${fold(c, 3)}><h2 id="warum">${inline(why.h)}</h2>${why.b.map(P).join('')}</div><div>${c.img('maria-profil', 600, 1000, 1000, 800, u.alt.profil, HALF)}</div></div></section>
 ${quotes(c, say, '')}
 ${ctaBand(c, way)}`
   },
@@ -197,6 +199,8 @@ function layout(c, body) {
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + pathOf(l, page)}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${ORIGIN + pathOf('de', page)}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(meta.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${ORIGIN}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'
+  // Leiste am unteren Rand, nur auf dem Handy und nur auf den Inhaltsseiten
+  const bar = ['startseite', 'ueber-mich', 'paartherapie'].includes(page) ? `<nav class="bar" aria-label="${u.contact}"><a class="ic" href="tel:${TEL}" aria-label="${PHONE}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4.2-2 1.6a12 12 0 0 0 6 6l1.6-2 4.2 1.5v2.6a2.1 2.1 0 0 1-2.3 2.1A16.4 16.4 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg></a><a class="ic" href="${WA}" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.2l1.3-4.4a8.3 8.3 0 1 1 3.2 3.1zM9 8.3c-.4 3.4 3.200 6.800 6.600 6.600l.6-1.500-2-1-1 .9a5 5 0 0 1-2.500-2.500l.9-1-1-2z"/></svg></a><a class="btn" href="${href('erstgespraech')}">${u.cta}</a></nav>\n` : ''
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -227,7 +231,7 @@ ${logo(' loading="lazy"', 'logo-footer.svg" width="1180" height="920')}
 <div><h2>${u.langs}</h2><ul>${LANGS.map(l => `<li><a href="${href(other, l)}" lang="${l}" hreflang="${l}">${LANGNAME[l]}</a></li>`).join('')}</ul></div>
 <div><h2>${u.legal}</h2><ul><li><a href="${href('impressum')}">${u.imprint}</a></li><li><a href="${href('datenschutz')}">${u.privacy}</a></li></ul></div>
 </div></footer>
-</body>
+${bar}</body>
 </html>
 `
 }
