@@ -245,6 +245,15 @@ section{padding-block:var(--gap);position:relative}
   .direct ul{grid-template-columns:1fr}
 }
 
+/* Kopfzeile kommt beim Hochscrollen zurück (Handy und Tablet) */
+@media (max-width:1280px){
+  .js{scroll-padding-top:88px}
+  .js .head{position:sticky;top:0;transition:transform .3s ease,box-shadow .3s ease}
+  .js .head.stuck{box-shadow:0 3px 0 var(--t)}
+  .js .head.away{transform:translateY(calc(-100% - 4px))}
+  .js .menu{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto}
+}
+
 /* Handy: eigene, kürzere Fassung; ab 601 px gilt unverändert das Layout oben */
 .bar{display:none}
 [hidden]{display:none!important}

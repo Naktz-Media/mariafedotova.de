@@ -9,6 +9,19 @@
   d.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { set(false); b.focus() } })
   d.addEventListener('click', e => { if (!e.target.closest('.head')) set(false) })
 
+  // Handy und Tablet: Kopfzeile verschwindet beim Runterscrollen und kommt beim Hochscrollen zurück
+  const head = d.querySelector('.head')
+  let last = scrollY
+  addEventListener('scroll', () => {
+    const y = Math.max(0, Math.min(scrollY, d.documentElement.scrollHeight - innerHeight)), h = head.offsetHeight
+    head.classList.toggle('stuck', y > 4)
+    if (y <= h || m.classList.contains('open')) head.classList.remove('away')
+    else if (Math.abs(y - last) < 6) return
+    else head.classList.toggle('away', y > last)
+    last = y
+  }, { passive: true })
+  head.addEventListener('focusin', () => head.classList.remove('away'))
+
   // Lange Stimmen kürzen, mit Knopf zum Aufklappen
   d.querySelectorAll('.quote,.voice,.gr').forEach(q => {
     const t = q.querySelector('.more'), k = q.querySelector('blockquote')
