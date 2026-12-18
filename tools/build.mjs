@@ -225,11 +225,13 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
 ${logo(' loading="lazy"', 'logo-footer.svg" width="1180" height="920')}
-<div><h2>${u.contact}</h2><p>Elisabeth-Breuer-Straße 6<br>51065 ${u.city}</p><p><a href="tel:${TEL}">${PHONE}</a><br><a href="mailto:${MAIL}">${MAIL}</a></p></div>
-<div><h2>${u.messenger}</h2><ul><li><a href="${WA}">WhatsApp</a></li><li><a href="${TG}">Telegram</a></li></ul></div>
-<div><h2>${u.nav}</h2><ul>${nav.map(([p, t]) => `<li><a href="${href(p)}">${t}</a></li>`).join('')}</ul></div>
-<div><h2>${u.langs}</h2><ul>${LANGS.map(l => `<li><a href="${href(other, l)}" lang="${l}" hreflang="${l}">${LANGNAME[l]}</a></li>`).join('')}</ul></div>
-<div><h2>${u.legal}</h2><ul><li><a href="${href('impressum')}">${u.imprint}</a></li><li><a href="${href('datenschutz')}">${u.privacy}</a></li></ul></div>
+<img class="f-pic" src="${up}img/maria-rund.webp" width="360" height="360" alt="${u.alt.portrait}" loading="lazy">
+<div class="f-c"><h2>${u.contact}</h2><p>Elisabeth-Breuer-Straße 6<br>51065 ${u.city}</p><p><a href="tel:${TEL}">${PHONE}</a><br><a href="mailto:${MAIL}">${MAIL}</a></p></div>
+<div class="f-m"><h2>${u.messenger}</h2><ul><li><a href="${WA}">WhatsApp</a></li><li><a href="${TG}">Telegram</a></li></ul></div>
+<div class="f-n"><h2>${u.nav}</h2><ul>${nav.map(([p, t]) => `<li><a href="${href(p)}">${t}</a></li>`).join('')}</ul></div>
+<div class="f-l"><h2>${u.langs}</h2><ul>${LANGS.map(l => `<li><a href="${href(other, l)}" lang="${l}" hreflang="${l}">${LANGNAME[l]}</a></li>`).join('')}</ul></div>
+<div class="f-l"><h2>${u.legal}</h2><ul><li><a href="${href('impressum')}">${u.imprint}</a></li><li><a href="${href('datenschutz')}">${u.privacy}</a></li></ul></div>
+<p class="made"><a href="https://naktz.com/" target="_blank" rel="noopener">Designed by <img src="${up}img/naktz.webp" width="303" height="96" alt="Naktz" loading="lazy"></a></p>
 </div></footer>
 ${bar}</body>
 </html>
