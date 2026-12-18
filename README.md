@@ -30,7 +30,7 @@ Fotos, Logo und Texte gehören Maria Fedotova bzw. den jeweiligen Urhebern. Kein
 - `schritt-1`: https://www.pexels.com/photo/3771117/
 - `schritt-2`: https://www.pexels.com/photo/6633771/
 - `grenzen`: https://www.pexels.com/photo/5709914/
-- `beziehungen`: https://www.pexels.com/photo/5109005/
+- `austausch`: https://www.pexels.com/photo/6135186/
 - `schritt-5`: https://www.pexels.com/photo/36314201/
 - `paar-strand`: https://www.pexels.com/photo/6075215/
 - `paar-gespraech`: https://www.pexels.com/photo/4045744/

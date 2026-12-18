@@ -348,13 +348,12 @@ section{padding-block:var(--gap);position:relative}
   .offers article{padding:18px 20px 12px;gap:4px}
   .offers a{margin-top:2px;padding:10px 0}
 
-  /* Über mich: rundes Porträt auf den Wellen des Logos, Text mittig darunter */
-  .me{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-  .me>div:last-child{order:-1;align-self:stretch;position:relative;margin-inline:calc(50% - 50vw);display:grid;place-items:center}
-  .me>div:last-child::before{content:"";position:absolute;inset:50% 0 auto;height:170px;margin-top:-78px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 170' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M-5 62C50 100 95 92 140 58S240 -6 300 26 360 66 395 44' stroke='%2346F3DF' stroke-width='5'/%3E%3Cpath d='M-5 84C50 122 95 114 140 80S240 16 300 48 360 88 395 66' stroke='%23F8AB0F' stroke-width='5'/%3E%3Cpath d='M-5 106C50 144 95 136 140 102S240 38 300 70 360 110 395 88' stroke='%2346F3DF' stroke-width='5'/%3E%3Cpath d='M-5 128C50 166 95 158 140 124S240 60 300 92 360 132 395 110' stroke='%23FFE0A3' stroke-width='5'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-  .me>div img{position:relative;width:216px;aspect-ratio:1;border-radius:50%;border:8px solid #fff}
-  .me h2{margin-bottom:12px}
-  .me .lead{font:600 20px/1.4 var(--serif);max-width:17em;margin:0 auto 12px;text-wrap:balance}
+  /* Über mich: ohne Foto, der Leitsatz führt, darunter die Wellen des Logos */
+  .me{display:block}
+  .me>div:last-child{display:none}
+  .me h2{margin-bottom:14px}
+  .me .lead{font:500 22px/1.4 var(--serif);margin:0;text-wrap:balance}
+  .me .lead::after{content:"";display:block;height:104px;margin:22px calc(50% - 50vw) 24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 104' preserveAspectRatio='none' fill='none' stroke-width='4.500'%3E%3Cpath d='M-5 34C45 62 85 60 130 36S225 -10 285 10 355 40 395 24' stroke='%2346F3DF'/%3E%3Cpath d='M-5 51C45 79 85 77 130 53S225 7 285 27 355 57 395 41' stroke='%23F8AB0F'/%3E%3Cpath d='M-5 68C45 96 85 94 130 70S225 24 285 44 355 74 395 58' stroke='%2346F3DF'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
   .me p:not(.lead){margin:0}
   .me .link{margin-top:22px;padding:12px 30px;border:2px solid var(--a);border-radius:99px;text-decoration:none}
   .me .link:active{background:var(--a)}
