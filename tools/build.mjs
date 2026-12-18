@@ -184,7 +184,7 @@ function layout(c, body) {
   const cur = p => p === page ? ' aria-current="page"' : ''
   const other = nf ? 'startseite' : page, homeHref = nf ? '/' : href('startseite')
   const nav = [['startseite', u.home], ['ueber-mich', u.about], ['paartherapie', u.couples], ['kontakt', u.contact]]
-  const logo = o => `<a class="logo" href="${homeHref}"><img src="${up}img/logo.svg" width="1240" height="456" alt="Maria Fedotova, ${u.home}"${o}></a>`
+  const logo = o => `<a class="logo" href="${homeHref}"><img src="${up}img/logo.svg" width="1180" height="430" alt="Maria Fedotova, ${u.home}"${o}></a>`
   const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Maria Fedotova, Gestalttherapie', url: ORIGIN + '/', image: ORIGIN + '/img/og.jpg', email: MAIL, telephone: PHONE, address: { '@type': 'PostalAddress', streetAddress: 'Elisabeth-Breuer-Straße 6', postalCode: '51065', addressLocality: 'Köln', addressCountry: 'DE' }, areaServed: ['Köln', 'Leverkusen'], knowsLanguage: LANGS }
   const seo = index ? `<link rel="canonical" href="${url}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + pathOf(l, page)}">`).join('\n')}
