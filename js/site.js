@@ -10,7 +10,7 @@
   d.addEventListener('click', e => { if (!e.target.closest('.head')) set(false) })
 
   // Lange Stimmen kürzen, mit Knopf zum Aufklappen
-  d.querySelectorAll('.quote').forEach(q => {
+  d.querySelectorAll('.quote,.voice,.gr').forEach(q => {
     const t = q.querySelector('.more'), k = q.querySelector('blockquote')
     q.classList.add('clip')
     if (k.scrollHeight <= k.clientHeight + 40) return q.classList.remove('clip')
@@ -23,7 +23,7 @@
   })
 
   // Inhalte beim Scrollen einblenden, Wellen zeichnen
-  const items = [...d.querySelectorAll('main section:not(.legal) :is(h1,h2,h3,p,img,.btn,.form,li,article,.quote)')].filter(x => !x.parentElement.closest('li,article,.quote,.form'))
+  const items = [...d.querySelectorAll('main section:not(.legal) :is(h1,h2,h3,p,img,.btn,.form,li,article:not(.gr),.quote,.voice,.greviews)')].filter(x => !x.parentElement.closest('li,article,.quote,.voice,.form,.greviews'))
   items.forEach(x => { x.classList.add('rv'); x.style.setProperty('--d', Math.min([...x.parentElement.children].indexOf(x), 5) * 80 + 'ms') })
   const all = [...items, ...d.querySelectorAll('.lines-l,.lines-r,.lines-hero')].map(x => x.matches('.lines') ? x.parentElement : x)
   const show = x => { x.classList.add('in'); if (x.matches('section')) x.querySelectorAll(':scope>.lines').forEach(l => l.classList.add('in')) }

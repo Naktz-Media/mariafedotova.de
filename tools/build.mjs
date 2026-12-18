@@ -66,20 +66,23 @@ const hero = (c, text, pic) => `<section class="hero${c.page === 'startseite' ? 
 // Google-Rezensionen: auf Deutsch im Original, sonst übersetzt und als Übersetzung gekennzeichnet
 const REV = JSON.parse(readFileSync(join(ROOT, 'content/google-bewertungen.json'), 'utf8'))
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>'
-const google = c => `<div class="greviews">${REV.map(r => {
-  const l = r[c.lang] ? c.lang : r.sprache, note = l === r.sprache ? c.u.google : `${c.u.google}, ${c.u.translated[r.sprache]}`
-  return `<article class="gr"><p class="stars" role="img" aria-label="${c.u.stars}">${STAR.repeat(5)}</p><blockquote${l === c.lang ? '' : ` lang="${l}"`}>${r[l].map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><p class="from"><span class="by">${r.von}</span> <span>${note}</span></p></article>`
-}).join('')}</div>
-`
-function quotes(c, sec, bg, top = '') {
-  return `<section class="${bg}" aria-labelledby="stimmen"><div class="wrap">
+const more = (c, id) => `<button class="more" type="button" aria-expanded="false" aria-controls="${id}" data-more="${c.u.more}" data-less="${c.u.less}" hidden>${c.u.more}</button>`
+const google = (c, sec) => `<section class="tint-t" aria-labelledby="stimmen"><div class="wrap">
+<h2 id="stimmen" class="center">${inline(sec.h)}</h2><p class="center sub">${c.u.google}</p>
+<div class="greviews" role="group" tabindex="0" aria-label="${c.u.google}">${REV.map((r, i) => {
+  const l = r[c.lang] ? c.lang : r.sprache
+  return `<article class="gr"><p class="stars" role="img" aria-label="${c.u.stars}">${STAR.repeat(5)}</p><blockquote id="g${i}"${l === c.lang ? '' : ` lang="${l}"`}>${r[l].map(t => `<p>${esc(t)}</p>`).join('')}</blockquote>${more(c, 'g' + i)}<p class="from"><span class="by">${r.von}</span>${l === r.sprache ? '' : ` <span>${c.u.translated[r.sprache]}</span>`}</p></article>`
+}).join('')}</div></div></section>`
+// Stimmen von der Website: als Karten (Paartherapie) oder als ruhige Liste neben der Überschrift (Startseite)
+const voices = (c, sec, list) => groups(sec.b).map((q, i) => {
+  const who = esc(q.p.at(-1).s), ps = q.p.slice(0, -1), by = `<p class="by">${who}</p>`
+  const en = c.lang === 'de' && /\b(the|with)\b/.test(ps[0].s)
+  return `<figure class="${list ? 'voice' : 'quote'}"><figcaption>${list ? by : ''}<h3>${inline(q.h)}</h3></figcaption><div><blockquote id="q${i}"${en ? ' lang="en"' : ''}>${ps.map(P).join('')}</blockquote>${more(c, 'q' + i)}</div>${list ? '' : by}</figure>`
+}).join('')
+const quotes = (c, sec, bg) => `<section class="${bg}" aria-labelledby="stimmen"><div class="wrap">
 <h2 id="stimmen" class="center">${inline(sec.h)}</h2>
-${top}<div class="quotes">${groups(sec.b).map((q, i) => {
-    const who = q.p.at(-1).s, ps = q.p.slice(0, -1)
-    const en = c.lang === 'de' && /\b(the|with)\b/.test(ps[0].s)
-    return `<figure class="quote"><figcaption><h3>${inline(q.h)}</h3></figcaption><blockquote id="q${i}"${en ? ' lang="en"' : ''}>${ps.map(P).join('')}</blockquote><button class="more" type="button" aria-expanded="false" aria-controls="q${i}" data-more="${c.u.more}" data-less="${c.u.less}" hidden>${c.u.more}</button><p class="by">${esc(who)}</p></figure>`
-  }).join('')}</div></div></section>`
-}
+<div class="quotes">${voices(c, sec)}</div></div></section>`
+const stories = (c, sec) => `<section aria-labelledby="erfahrungen"><div class="wrap stories"><h2 id="erfahrungen">${c.u.stories}</h2><div class="voices">${voices(c, sec, true)}</div></div></section>`
 const ctaBand = (c, s) => `<section class="band band-t" aria-labelledby="start">${bandLines}<div class="wrap narrow center">
 <h2 id="start">${inline(s.h)}</h2>${s.b.filter(b => b.t === 'p' && !b.s.startsWith('[')).map(P).join('')}${btn(c)}</div></section>`
 
@@ -116,7 +119,8 @@ const R = {
 
 <section aria-labelledby="ueber"><div class="wrap split"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h)}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
 <div>${c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF)}</div></div></section>
-${quotes(c, sec[10], 'tint-t', google(c))}
+${google(c, sec[10])}
+${stories(c, sec[10])}
 ${ctaBand(c, sec[9])}`
   },
   'ueber-mich'(c) {
@@ -184,7 +188,7 @@ function layout(c, body) {
   const cur = p => p === page ? ' aria-current="page"' : ''
   const other = nf ? 'startseite' : page, homeHref = nf ? '/' : href('startseite')
   const nav = [['startseite', u.home], ['ueber-mich', u.about], ['paartherapie', u.couples], ['kontakt', u.contact]]
-  const logo = o => `<a class="logo" href="${homeHref}"><img src="${up}img/logo.svg" width="1190" height="326" alt="Maria Fedotova, ${u.home}"${o}></a>`
+  const logo = o => `<a class="logo" href="${homeHref}"><img src="${up}img/logo.svg" width="2032" height="560" alt="Maria Fedotova, ${u.home}"${o}></a>`
   const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Maria Fedotova, Gestalttherapie', url: ORIGIN + '/', image: ORIGIN + '/img/og.jpg', email: MAIL, telephone: PHONE, address: { '@type': 'PostalAddress', streetAddress: 'Elisabeth-Breuer-Straße 6', postalCode: '51065', addressLocality: 'Köln', addressCountry: 'DE' }, areaServed: ['Köln', 'Leverkusen'], knowsLanguage: LANGS }
   const seo = index ? `<link rel="canonical" href="${url}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + pathOf(l, page)}">`).join('\n')}
