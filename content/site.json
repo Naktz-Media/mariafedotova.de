@@ -1,0 +1,112 @@
+{
+  "name": "Maria Fedotova",
+  "title": "Gestalttherapeutin, Heilpraktikerin (beschränkt auf das Gebiet der Psychotherapie)",
+  "claim": "Finde dich selbst wieder und bleib dir treu",
+  "domain": "mariafedotova.de",
+  "address": {
+    "street": "Elisabeth-Breuer-Straße 6",
+    "zip": "51065",
+    "city": "Köln"
+  },
+  "locations": [
+    "Köln",
+    "Leverkusen",
+    "online"
+  ],
+  "email": "maria.fedotova@web.de",
+  "phone": "+49 156 30071886",
+  "whatsapp": "https://wa.me/4915630071886",
+  "telegram": "https://t.me/mariafedotova_therapy",
+  "languages": [
+    "de",
+    "en",
+    "ru"
+  ],
+  "offers": [
+    "Einzeltherapie",
+    "Paartherapie",
+    "Interkulturelle Paartherapie",
+    "Gruppenangebote"
+  ],
+  "colleague": "Frank Wölfle (Paartherapie, nach Wunsch)",
+  "oldDesign": {
+    "logoColors": {
+      "wave": "#46F3DF",
+      "line": "#FACF4D",
+      "name": "#F8AB0F"
+    },
+    "buttonGreen": "#8CAD8C",
+    "fonts": [
+      "Raleway",
+      "Poppins"
+    ]
+  },
+  "pages": {
+    "startseite": {
+      "de": "/",
+      "en": "/en/",
+      "ru": "/ru/"
+    },
+    "ueber-mich": {
+      "de": "/ueber-mich/",
+      "en": "/en/about-me/",
+      "ru": "/ru/obo-mne-2/"
+    },
+    "paartherapie": {
+      "de": "/interkulturelle-paartherapie-koeln/",
+      "en": "/en/intercultural-couples-therapy-cologne/",
+      "ru": "/ru/mezhkulturnaya-parnaya-terapiya-keln/"
+    },
+    "erstgespraech": {
+      "de": "/erstgespraech/",
+      "en": "/en/initial-consultation/",
+      "ru": "/ru/pervaya-konsultatsiya/"
+    },
+    "kontakt": {
+      "de": "/kontakt/",
+      "en": "/en/contact/",
+      "ru": "/ru/kontakty/"
+    },
+    "danke": {
+      "de": "/danke/",
+      "en": "/en/thank-you/",
+      "ru": "/ru/spasibo/"
+    },
+    "impressum": {
+      "de": "/impressum/",
+      "en": "/en/impressum/",
+      "ru": "/ru/impressum/"
+    },
+    "datenschutz": {
+      "de": "/datenschutz/",
+      "en": "/en/datenschutz/",
+      "ru": "/ru/datenschutz/"
+    }
+  },
+  "menu": {
+    "de": [
+      "Startseite",
+      "Über mich",
+      "Interkulturelle Paartherapie",
+      "Kontakt",
+      "Impressum",
+      "Datenschutz"
+    ],
+    "en": [
+      "Home",
+      "About",
+      "Intercultural Couples Therapy",
+      "Contact",
+      "Legal Notice",
+      "Privacy Policy"
+    ],
+    "ru": [
+      "Главная",
+      "Обо мне",
+      "Межкультурная парная терапия",
+      "Контакт",
+      "Импрессум",
+      "Политика конфиденциальности"
+    ]
+  }
+}
