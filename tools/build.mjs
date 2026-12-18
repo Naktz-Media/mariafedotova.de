@@ -101,7 +101,7 @@ const R = {
     const aboutPs = ab[1].b.filter(b => b.t === 'p' && !isStrong(b))
     const [qt, qa] = plain(q.s).split(' / ')
     return `${hero(c, `<h1>${inline(sec[0].h)}<br>${inline(sec[1].h)}</h1>
-<p class="lead">${inline(sec[2].h.replace(/ \/ /g, ' '))}</p><p>${u.who}</p>${btn(c)}`, c.img('maria-hell', 700, 1062, 1062, 864, u.alt.blazer, HALF, FIRST))}
+<p class="lead">${inline(sec[2].h.replace(/ \/ /g, ' '))}</p><p>${u.who}</p>${btn(c)}`, c.img('maria-raum', 700, 1130, 1130, 862, u.alt.blazer, HALF, FIRST))}
 
 <section aria-labelledby="verlieren"><div class="wrap"><div class="split"><div>
 <h2 id="verlieren">${inline(sec[6].h)}</h2><p>${inline(lose[0].s)}</p>
