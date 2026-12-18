@@ -123,7 +123,7 @@ const R = {
 <div class="offers">${u.offers.map(([h, p], i) => `<article><h3>${h}</h3><p>${p}</p><a href="${c.href(['erstgespraech', 'paartherapie', 'kontakt'][i])}">${[u.cta, u.couplesLink, u.ask][i]}</a></article>`).join('')}</div></div></section>
 
 <section aria-labelledby="ueber"><div class="wrap split me"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h)}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
-<div>${c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF)}</div></div></section>
+<div><picture><source media="(max-width:600px)" srcset="${c.up}img/maria-rund-540.webp" width="540" height="540">${c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF)}</picture></div></div></section>
 ${google(c, sec[10])}
 ${stories(c, sec[10])}
 ${ctaBand(c, sec[9])}`

@@ -348,17 +348,14 @@ section{padding-block:var(--gap);position:relative}
   .offers article{padding:18px 20px 12px;gap:4px}
   .offers a{margin-top:2px;padding:10px 0}
 
-  /* Über mich: großes Porträt mit Wellenkante, Text darunter an einer Linie */
-  section:has(>.me){padding-top:0}
-  .me{display:flex;flex-direction:column;gap:22px;align-items:stretch}
-  .me>div:last-child{order:-1;position:relative;margin-inline:calc(50% - 50vw)}
-  .me>div>img{width:100%;border-radius:0;aspect-ratio:390/360;object-position:100% 0}
-  .me>div:last-child::after{content:"";position:absolute;inset:auto 0 -1px;height:52px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 56' preserveAspectRatio='none'%3E%3Cpath d='M0 20C80 50 140 46 210 26S330 6 390 30V56H0Z' fill='%23fff'/%3E%3Cpath d='M0 20C80 50 140 46 210 26S330 6 390 30' fill='none' stroke='%23F8AB0F' stroke-width='4'/%3E%3Cpath d='M0 31C80 61 140 57 210 37S330 17 390 41' fill='none' stroke='%232FDCC8' stroke-width='3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-  .me h2{margin-bottom:12px}
-  .me .lead{font:600 20px/1.4 var(--serif);margin:0 0 14px}
-  .me p:not(.lead){margin:0}
-  .me .link{display:block;margin-top:24px;padding:13px 20px;border:2px solid var(--a);border-radius:99px;text-align:center;text-decoration:none}
-  .me .link:active{background:var(--a)}
+  /* Über mich: ruhig und mittig, rundes Porträt; der ganze Text steht auf der Über-mich-Seite */
+  .me{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+  .me>div:last-child{order:-1}
+  .me>div img{width:176px;aspect-ratio:1;border-radius:50%}
+  .me h2{margin-bottom:10px}
+  .me .lead{font-size:18px;max-width:19em;margin:0 auto 12px;text-wrap:balance}
+  .me .lead+p{display:none}
+  .me p:last-child{margin:0}
 
   /* Fuß: dunkler Abschluss mit Wellenkante, neues Logo, linksbündig gegliedert */
   .foot{position:relative;background:var(--ink);color:#fff;padding-block:34px 18px;font-size:16px}
