@@ -356,7 +356,8 @@ section{padding-block:var(--gap);position:relative}
   .foot :focus-visible{outline-color:var(--t)}
   .foot .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 24px}
   .foot .wrap>*{grid-column:1/-1}
-  .foot .logo img{width:100%}
+  .foot .logo{margin:4px calc(50% - 50vw) 2px}
+  .foot .logo img{width:100%;max-width:none}
   .foot h2{font:600 19px/1.25 var(--serif);margin-bottom:8px}
   .foot .f-c h2,.foot .f-m h2,.foot .f-r h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
   .foot .f-c p{margin:0;line-height:1.45}
