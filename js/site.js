@@ -23,20 +23,23 @@
   head.addEventListener('focusin', () => head.classList.remove('away'))
 
   // Lange Stimmen kürzen, mit Knopf zum Aufklappen
+  const mq = matchMedia('(max-width:600px)')
   d.querySelectorAll('.quote,.voice,.gr').forEach(q => {
     const t = q.querySelector('.more'), k = q.querySelector('blockquote')
     q.classList.add('clip')
     if (k.scrollHeight <= k.clientHeight + 40) return q.classList.remove('clip')
+    const label = () => { t.textContent = q.classList.contains('clip') ? (mq.matches ? t.dataset.phone : t.dataset.more) : t.dataset.less }
     t.hidden = false
+    label(); mq.addEventListener('change', label)
     t.addEventListener('click', () => {
       const open = !q.classList.toggle('clip')
       t.setAttribute('aria-expanded', open)
-      t.textContent = open ? t.dataset.less : t.dataset.more
+      label()
+      if (!open && mq.matches && q.getBoundingClientRect().top < 0) q.scrollIntoView({ block: 'center', inline: 'nearest' })
     })
   })
 
   // Handy: lange Texte zum Aufklappen, Punkte unter den Karten zum Wischen, Leiste am unteren Rand
-  const mq = matchMedia('(max-width:600px)')
   let undo = []
   const phone = () => {
     undo.forEach(f => f()); undo = []

@@ -69,7 +69,7 @@ const hero = (c, text, pic) => `<section class="hero${c.page === 'startseite' ? 
 const V = f => createHash('sha1').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8)
 const REV = JSON.parse(readFileSync(join(ROOT, 'content/google-bewertungen.json'), 'utf8'))
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>'
-const more = (c, id) => `<button class="more" type="button" aria-expanded="false" aria-controls="${id}" data-more="${c.u.more}" data-less="${c.u.less}" hidden>${c.u.more}</button>`
+const more = (c, id) => `<button class="more" type="button" aria-expanded="false" aria-controls="${id}" data-more="${c.u.more}" data-phone="${c.u.showMore}" data-less="${c.u.less}" hidden>${c.u.more}</button>`
 // Auf dem Handy bleiben nur die ersten n Teile offen, der Rest klappt auf (js/site.js)
 const fold = (c, n) => ` data-fold="${n}" data-more="${c.u.read}" data-less="${c.u.less}"`
 const google = (c, sec) => `<section class="tint-t" aria-labelledby="stimmen"><div class="wrap">

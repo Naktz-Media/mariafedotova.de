@@ -327,8 +327,9 @@ section{padding-block:var(--gap);position:relative}
   .voice .by,.voice:nth-child(even) .by{background:#fff;flex:none;width:56px;height:56px;font-size:17px}
   .stories{grid-template-columns:minmax(0,1fr);gap:0}
   .gr,.quote{padding:22px}
-  .gr.clip blockquote{max-height:14.6em}
-  .quote.clip blockquote{max-height:13em}
+  :is(.gr,.quote,.voice).clip blockquote{max-height:6.7em;max-height:4lh;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+  /* eine offene Stimme zieht die anderen Karten nicht mit in die Länge */
+  :is(.greviews,.quotes,.voices):has(.more[aria-expanded=true]){align-items:flex-start}
   .signs.wide li{background:#fff;border-radius:var(--r);padding:20px 20px 22px}
   .two{margin-top:26px}
   .dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
