@@ -13,6 +13,7 @@ Das Kontaktformular hat keinen Server: Es öffnet das E-Mail-Programm mit der fe
 ## Inhalte
 
 - `content/site.json`: Name, Kontakt, Angebote, alte URLs, Farben und Schriften
+- `content/google-bewertungen.json`: Google-Rezensionen im Original und übersetzt, Namen als Initialen
 - `content/de`, `content/en`, `content/ru`: alle Seitentexte in drei Sprachen, mit SEO-Titel und Beschreibung
 - `assets/logo`, `assets/maria`, `assets/natur`: Logo und Bilder in höchster verfügbarer Auflösung
 
@@ -33,6 +34,7 @@ Fotos, Logo und Texte gehören Maria Fedotova bzw. den jeweiligen Urhebern. Kein
 - `paar-gespraech`: https://www.pexels.com/photo/4045744/
 
 Alle anderen Fotos in `img/` sind echte Fotos von Maria aus `assets/maria`. Generierte Bilder werden nicht verwendet. Schriften: Playfair Display und Onest (OFL, Lizenzen in `fonts/`).
+Das Foto auf dem ersten Bildschirm ist `assets/maria/portrait-blazer.webp` (1062×867, vom Auftraggeber geliefert).
 
 ## Bilder der alten Website
 

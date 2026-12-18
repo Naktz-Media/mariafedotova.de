@@ -115,6 +115,20 @@ section{padding-block:var(--gap);position:relative}
 .more{background:none;border:0;padding:8px 0;font:600 16px var(--sans);color:inherit;text-decoration:underline;text-decoration-color:var(--a);text-decoration-thickness:2px;text-underline-offset:.22em;cursor:pointer}
 .by{margin-top:12px;font:600 18px var(--serif)}
 
+/* Google-Rezensionen: eine große links, zwei rechts */
+.greviews{display:grid;grid-template-columns:1.08fr 1fr;grid-template-rows:auto 1fr;gap:22px;margin-top:44px}
+.greviews+.quotes{margin-top:22px}
+.gr{background:#fff;border-radius:var(--r);padding:clamp(26px,2.6vw,36px);display:flex;flex-direction:column}
+.gr:first-child{grid-row:span 2}
+.gr:first-child blockquote{font-size:clamp(18px,1.5vw,21px);line-height:1.55}
+.gr:last-child{background:var(--a)}
+.gr:last-child blockquote{font:600 clamp(19px,1.5vw,21px)/1.4 var(--serif)}
+.stars{display:flex;gap:4px;margin-bottom:16px}
+.stars svg{width:24px;height:24px;fill:var(--a)}
+.gr:last-child .stars svg{fill:var(--ink)}
+.from{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:16px}
+.from .by{margin:0}
+
 /* Über mich, Recht */
 .story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,104px) clamp(36px,6vw,88px);align-items:start}
 .story+.story{margin-top:var(--gap)}
@@ -188,7 +202,7 @@ section{padding-block:var(--gap);position:relative}
 @media (max-width:860px){
   .hero-grid,.split,.drift,.two,.story,.work{grid-template-columns:1fr}
   .drift{gap:18px}.two{gap:16px}
-  .offers,.quotes{grid-template-columns:1fr}
+  .offers,.quotes,.greviews{grid-template-columns:1fr}
   .pair img:last-child{margin-top:36px}
   .side{position:static}
   .signs.wide{grid-template-columns:1fr;gap:32px}

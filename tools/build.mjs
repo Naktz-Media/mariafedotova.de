@@ -63,10 +63,18 @@ const bandLines = corner('lines-band lines-l') + corner('lines-band lines-r')
 const btn = c => `<a class="btn" href="${c.href('erstgespraech')}">${c.u.cta}</a>`
 const hero = (c, text, pic) => `<section class="hero${c.page === 'startseite' ? '' : ' hero-in'}">${heroLines}<div class="wrap hero-grid"><div class="hero-text">${text}</div><div class="hero-pic">${pic}</div></div></section>`
 
-function quotes(c, sec, bg) {
+// Google-Rezensionen: auf Deutsch im Original, sonst übersetzt und als Übersetzung gekennzeichnet
+const REV = JSON.parse(readFileSync(join(ROOT, 'content/google-bewertungen.json'), 'utf8'))
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>'
+const google = c => `<div class="greviews">${REV.map(r => {
+  const l = r[c.lang] ? c.lang : r.sprache, note = l === r.sprache ? c.u.google : `${c.u.google}, ${c.u.translated[r.sprache]}`
+  return `<article class="gr"><p class="stars" role="img" aria-label="${c.u.stars}">${STAR.repeat(5)}</p><blockquote${l === c.lang ? '' : ` lang="${l}"`}>${r[l].map(t => `<p>${esc(t)}</p>`).join('')}</blockquote><p class="from"><span class="by">${r.von}</span> <span>${note}</span></p></article>`
+}).join('')}</div>
+`
+function quotes(c, sec, bg, top = '') {
   return `<section class="${bg}" aria-labelledby="stimmen"><div class="wrap">
 <h2 id="stimmen" class="center">${inline(sec.h)}</h2>
-<div class="quotes">${groups(sec.b).map((q, i) => {
+${top}<div class="quotes">${groups(sec.b).map((q, i) => {
     const who = q.p.at(-1).s, ps = q.p.slice(0, -1)
     const en = c.lang === 'de' && /\b(the|with)\b/.test(ps[0].s)
     return `<figure class="quote"><figcaption><h3>${inline(q.h)}</h3></figcaption><blockquote id="q${i}"${en ? ' lang="en"' : ''}>${ps.map(P).join('')}</blockquote><button class="more" type="button" aria-expanded="false" aria-controls="q${i}" data-more="${c.u.more}" data-less="${c.u.less}" hidden>${c.u.more}</button><p class="by">${esc(who)}</p></figure>`
@@ -87,7 +95,7 @@ const R = {
     const aboutPs = ab[1].b.filter(b => b.t === 'p' && !isStrong(b))
     const [qt, qa] = plain(q.s).split(' / ')
     return `${hero(c, `<h1>${inline(sec[0].h)}<br>${inline(sec[1].h)}</h1>
-<p class="lead">${inline(sec[2].h.replace(/ \/ /g, ' '))}</p><p>${u.who}</p>${btn(c)}`, c.img('maria-sofa', 700, 1200, 1200, 1060, u.alt.sofa, HALF, FIRST))}
+<p class="lead">${inline(sec[2].h.replace(/ \/ /g, ' '))}</p><p>${u.who}</p>${btn(c)}`, c.img('maria-blazer', 700, 1062, 1062, 864, u.alt.blazer, HALF, FIRST))}
 
 <section aria-labelledby="verlieren"><div class="wrap"><div class="split"><div>
 <h2 id="verlieren">${inline(sec[6].h)}</h2><p>${inline(lose[0].s)}</p>
@@ -108,7 +116,7 @@ const R = {
 
 <section aria-labelledby="ueber"><div class="wrap split"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h)}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
 <div>${c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF)}</div></div></section>
-${quotes(c, sec[10], 'tint-t')}
+${quotes(c, sec[10], 'tint-t', google(c))}
 ${ctaBand(c, sec[9])}`
   },
   'ueber-mich'(c) {
