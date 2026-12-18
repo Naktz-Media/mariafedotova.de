@@ -205,7 +205,7 @@ section{padding-block:var(--gap);position:relative}
   html:not(.js) .head .wrap{flex-wrap:wrap}
   html:not(.js) .burger{display:none}
   .menu nav{flex-direction:column;gap:2px;width:100%}
-  .menu nav a{font:600 22px var(--serif);padding:10px 0;width:max-content;max-width:100%}
+  .menu nav a{white-space:normal;font:600 22px/1.3 var(--serif);padding:10px 0;width:max-content;max-width:100%}
   .langs a{font-size:17px;padding:8px 6px}
   .steps{grid-template-columns:repeat(6,1fr)}
   .steps li{grid-column:span 2}.steps li:nth-child(n+4){grid-column:span 3}
@@ -252,6 +252,14 @@ section{padding-block:var(--gap);position:relative}
   .js .head.stuck{box-shadow:0 3px 0 var(--t)}
   .js .head.away{transform:translateY(calc(-100% - 4px))}
   .js .menu{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto}
+  /* Menü rollt nach unten auf, die Einträge gleiten nacheinander mit */
+  .js .menu{display:flex;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .32s cubic-bezier(.4,0,.6,1),visibility 0s .32s}
+  .js .menu.open{visibility:visible;clip-path:inset(0);transition:clip-path .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .js .menu :is(nav a,.langs,.btn){opacity:0;transform:translateY(-18px);transition:opacity .2s,transform .3s,border-color .2s,background .2s}
+  .js .menu.open :is(nav a,.langs,.btn){opacity:1;transform:none;transition:opacity .35s ease var(--s,0s),transform .45s cubic-bezier(.2,.7,.2,1) var(--s,0s),border-color .2s,background .2s}
+  .menu nav a:nth-child(1){--s:.06s}.menu nav a:nth-child(2){--s:.11s}.menu nav a:nth-child(3){--s:.16s}.menu nav a:nth-child(4){--s:.21s}.menu .langs{--s:.26s}.menu .btn{--s:.31s}
+  .burger{transition:background .25s}
+  .burger[aria-expanded=true]{background:var(--a)}
 }
 
 /* Handy: eigene, kürzere Fassung; ab 601 px gilt unverändert das Layout oben */
