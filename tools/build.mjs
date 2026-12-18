@@ -188,7 +188,7 @@ function layout(c, body) {
   const cur = p => p === page ? ' aria-current="page"' : ''
   const other = nf ? 'startseite' : page, homeHref = nf ? '/' : href('startseite')
   const nav = [['startseite', u.home], ['ueber-mich', u.about], ['paartherapie', u.couples], ['kontakt', u.contact]]
-  const logo = o => `<a class="logo" href="${homeHref}"><img src="${up}img/logo.svg" width="2032" height="560" alt="Maria Fedotova, ${u.home}"${o}></a>`
+  const logo = (o, f = 'logo.svg" width="2032" height="560') => `<a class="logo" href="${homeHref}"><img src="${up}img/${f}" alt="Maria Fedotova, ${u.home}"${o}></a>`
   const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Maria Fedotova, Gestalttherapie', url: ORIGIN + '/', image: ORIGIN + '/img/og.jpg', email: MAIL, telephone: PHONE, address: { '@type': 'PostalAddress', streetAddress: 'Elisabeth-Breuer-Straße 6', postalCode: '51065', addressLocality: 'Köln', addressCountry: 'DE' }, areaServed: ['Köln', 'Leverkusen'], knowsLanguage: LANGS }
   const seo = index ? `<link rel="canonical" href="${url}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + pathOf(l, page)}">`).join('\n')}
@@ -217,7 +217,7 @@ ${logo('')}
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
-${logo(' loading="lazy"')}
+${logo(' loading="lazy"', 'logo-footer.svg" width="1180" height="920')}
 <div><h2>${u.contact}</h2><p>Elisabeth-Breuer-Straße 6<br>51065 ${u.city}</p><p><a href="tel:${TEL}">${PHONE}</a><br><a href="mailto:${MAIL}">${MAIL}</a></p></div>
 <div><h2>${u.messenger}</h2><ul><li><a href="${WA}">WhatsApp</a></li><li><a href="${TG}">Telegram</a></li></ul></div>
 <div><h2>${u.nav}</h2><ul>${nav.map(([p, t]) => `<li><a href="${href(p)}">${t}</a></li>`).join('')}</ul></div>

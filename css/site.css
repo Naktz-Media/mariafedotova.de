@@ -42,12 +42,12 @@ section{padding-block:var(--gap);position:relative}
 .head{background:#fff;position:relative;z-index:20}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:16px}
 .logo{display:block;flex:none}
-.logo img{width:190px;border-radius:0}
-@media (min-width:1300px){.logo img{width:224px}}
+.logo img{width:164px;border-radius:0}
 .menu{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px)}
 .menu nav{display:flex;gap:clamp(14px,1.9vw,30px)}
 .menu nav a,.langs a{text-decoration:none;font-size:15.5px;padding:8px 0;border-bottom:2px solid transparent}
 .menu nav a:hover,.langs a:hover,.menu [aria-current]:not(.btn){border-color:var(--t)}
+.menu nav a,.menu .btn{white-space:nowrap}
 .langs{display:flex;gap:12px}
 .langs a{min-width:24px;text-align:center}
 .langs [aria-current]{font-weight:700}
@@ -179,9 +179,10 @@ section{padding-block:var(--gap);position:relative}
 
 /* Fuß */
 .foot{padding-block:64px 56px;font-size:16px}
-.foot .wrap{display:grid;grid-template-columns:1.3fr 1.5fr .8fr 1.5fr .8fr 1.2fr;gap:36px 28px}
+.foot .wrap{display:grid;grid-template-columns:1.6fr 1.5fr .8fr 1.5fr .8fr .9fr;gap:36px 28px}
+.foot .logo img{width:min(100%,232px)}
 .foot h2{font:600 16px/1.3 var(--sans);letter-spacing:0;margin-bottom:10px}
-.foot a{text-decoration:none}
+.foot a{text-decoration:none;hyphens:auto;overflow-wrap:anywhere}
 .foot a:hover{text-decoration:underline;text-decoration-color:var(--a)}
 .foot li a,.foot p a{display:inline-block;padding:4px 0}
 
@@ -194,7 +195,7 @@ section{padding-block:var(--gap);position:relative}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-@media (max-width:1180px){
+@media (max-width:1280px){
   .burger{display:block;background:none;border:2px solid var(--a);border-radius:99px;font:600 16px var(--sans);color:inherit;padding:10px 20px;cursor:pointer}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:flex-start;padding:8px clamp(20px,5vw,64px) 32px;gap:20px;border-bottom:4px solid var(--t)}
   .menu.open{display:flex}
@@ -230,7 +231,7 @@ section{padding-block:var(--gap);position:relative}
   .voice{grid-template-columns:1fr}
   .voice figcaption{display:flex;align-items:center;gap:16px;margin-bottom:6px}
   .voice .by{margin:0}
-  .logo img{width:168px}
+  .logo img{width:150px}
   .btn:not(.btn-line){width:100%}
   .steps{grid-template-columns:1fr;gap:44px}
   .steps li:nth-child(n){grid-column:auto;grid-row:auto;display:block}

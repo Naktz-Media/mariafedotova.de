@@ -19,7 +19,7 @@ Das Kontaktformular hat keinen Server: Es öffnet das E-Mail-Programm mit der fe
 
 Nicht übernommen: Platzhalterseiten der alten Vorlage (Angebot, Video, Links, Landingpage) und deren Beispielbilder.
 
-`assets/logo/logo.svg` ist die überarbeitete Fassung des Logos (Name in Bebas Neue, die unteren Kanten tauchen in drei Wellen ein; Entwurf mit Nano Banana, als Vektor neu gezeichnet), `logo-original.svg` und `logo-maria-fedotova.jpg` sind die ursprüngliche.
+`assets/logo/logo.svg` ist die überarbeitete Fassung des Logos (Name in Bebas Neue, die unteren Kanten tauchen in drei Wellen ein; Entwurf mit Nano Banana, als Vektor neu gezeichnet), `logo-footer.svg` ist das alte Logo in überarbeiteter Form für den Fuß der Seite, `logo-original.svg` und `logo-maria-fedotova.jpg` sind die ursprüngliche.
 
 Fotos, Logo und Texte gehören Maria Fedotova bzw. den jeweiligen Urhebern. Keine freie Lizenz.
 
