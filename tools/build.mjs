@@ -14,8 +14,6 @@ const LANGNAME = { de: 'Deutsch', en: 'English', ru: 'Русский' }
 const PAGES = ['startseite', 'ueber-mich', 'paartherapie', 'kontakt', 'erstgespraech', 'danke', 'impressum', 'datenschutz']
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-// Schlüsselwörter der sechs Punkte, auf dem Handy etwas kräftiger; .nb hält die letzten zwei Wörter zusammen
-const mark = (s, k) => { if (!s.includes(k)) throw Error('Schlüsselwort fehlt: ' + k); return s.replace(k, `<span class="key">${k}</span>`).replace(/ (?=[^ <>]*(<\/span>)?[^ <>]*$)/, '<span class="nb"> </span>') }
 const inline = s => esc(s).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 const plain = s => s.replace(/\*\*/g, '')
 
@@ -109,13 +107,13 @@ const R = {
 
 <section aria-labelledby="verlieren"><div class="wrap"><div class="split"><div>
 <h2 id="verlieren">${inline(sec[6].h)}</h2><p>${inline(lose[0].s)}</p>
-<ol class="signs">${signs.slice(0, -1).map((b, i) => `<li>${mark(inline(b.s), u.keys[i])}</li>`).join('')}</ol></div>
+<ol class="signs">${signs.slice(0, -1).map(b => `<li>${inline(b.s)}</li>`).join('')}</ol></div>
 <div class="pair">${c.img('wasser', 500, 1000, 1000, 750, u.alt.water, '(max-width:600px) 100vw, (max-width:860px) 46vw, 24vw')}${c.img('haende', 500, 1000, 1000, 750, u.alt.hands, '(max-width:600px) 54vw, (max-width:860px) 46vw, 24vw')}</div></div>
 <div class="drift"><div><p class="lead">${inline(signs.at(-1).s)}</p><h3>${inline(plain(lose[si].s))}</h3></div><div${fold(c, 1)}>${after.map(P).join('')}<p class="point">${inline(plain(end.s))}</p></div></div></div></section>
 
 <section class="band band-a" aria-label="Fritz Perls">${bandLines}<div class="wrap narrow center"><blockquote class="perls"><p lang="en">“${esc(qt.replace(/^[„“"]+|[“”"]+$/g, ''))}”</p><footer>${esc(qa.replace(/^— /, ''))}</footer></blockquote></div></section>
 
-<section aria-labelledby="arbeiten"><div class="wrap split work"><div>${c.img('maria-sitzend', 600, 1200, 1200, 1500, u.alt.sitzend, '(max-width:860px) 92vw, 40vw')}</div><div${fold(c, 3)}>
+<section aria-labelledby="arbeiten"><div class="wrap split work"><div><picture><source media="(max-width:600px)" srcset="${c.up}img/maria-sofa-700.webp 700w, ${c.up}img/maria-sofa-1200.webp 1200w" sizes="100vw" width="1200" height="1060">${c.img('maria-sitzend', 600, 1200, 1200, 1500, u.alt.portrait, '(max-width:860px) 92vw, 40vw')}</picture></div><div${fold(c, 3)}>
 <h2 id="arbeiten">${inline(work.h)}</h2>${work.b.map(P).join('')}</div></div></section>
 
 <section class="steps-sec" aria-labelledby="schritte"><div class="wrap"><h2 id="schritte" class="center">${inline(steps.h)}</h2>

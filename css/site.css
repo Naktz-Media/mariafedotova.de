@@ -290,11 +290,9 @@ section{padding-block:var(--gap);position:relative}
 
   /* Anzeichen als offene Liste, Zahl links */
   .split{gap:26px}
-  .signs:not(.wide){grid-template-columns:1fr;gap:16px;margin-top:20px}
-  .signs:not(.wide) li{position:relative;padding-left:36px;font:400 18px/1.45 var(--serif);hyphens:manual}
-  .signs:not(.wide) li::before{position:absolute;left:0;top:0;font:500 14px/26px var(--sans);border:0;margin:0;padding:0}
-  .key{font-weight:600}
-  .nb{white-space:nowrap}
+  .signs:not(.wide){grid-template-columns:1fr;gap:18px;margin-top:22px}
+  .signs:not(.wide) li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 16px;align-items:start;line-height:1.5}
+  .signs:not(.wide) li::before{font-size:21px;margin:0}
   /* Wasser randlos mit Wellenkanten, die Hände liegen darüber */
   .pair{display:block;position:relative;margin:6px calc(50% - 50vw) 0;padding-bottom:64px}
   .pair img:first-child{border-radius:0;aspect-ratio:390/270}
@@ -310,7 +308,14 @@ section{padding-block:var(--gap);position:relative}
 
   .band{padding-block:72px}
   .lines-band{height:84px;width:128px}
-  .work>div:first-child img{aspect-ratio:5/4;object-fit:cover;object-position:50% 11%}
+  /* Arbeit: Welle aus dem orangen Zitat ins Foto, Text und Schritte auf einem gemeinsamen Grund */
+  section:has(>.work),.steps-sec{background:var(--t-soft)}
+  section:has(>.work){padding-block:0 44px}
+  .work{gap:18px}
+  .work>div:first-child{position:relative;margin-inline:calc(50% - 50vw)}
+  .work>div:first-child img{width:100%;aspect-ratio:390/344;object-fit:cover;border-radius:0}
+  .work>div:first-child::before,.work>div:first-child::after{content:"";position:absolute;inset:-1px 0 auto;height:36px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 36' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V18C340 30 270 4 200 5S70 30 0 14Z' fill='%23F8AB0F'/%3E%3Cpath d='M0 14C70 30 130 6 200 5S340 30 390 18' fill='none' stroke='%2346F3DF' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .work>div:first-child::after{inset:auto 0 -1px;height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 6 110 8 180 26S310 50 390 20V56H0Z' fill='%23E4FAF7'/%3E%3Cpath d='M0 30C60 6 110 8 180 26S310 50 390 20' fill='none' stroke='%23F8AB0F' stroke-width='4'/%3E%3Cpath d='M0 41C60 17 110 19 180 37S310 61 390 31' fill='none' stroke='%232FDCC8' stroke-width='3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
   .side img,.split>div>img{aspect-ratio:3/2;object-fit:cover;object-position:50% 20%}
   .story{gap:26px}
   .story+.story .side{order:1}
