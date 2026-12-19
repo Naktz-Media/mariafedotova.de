@@ -225,7 +225,7 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
 ${logo(' loading="lazy"', 'logo-footer.svg" width="1180" height="920').replace('<img', `<picture><source media="(max-width:600px)" srcset="${up}img/logo-name.svg?v=${V('img/logo-name.svg')}" width="1955" height="276"><img`).replace('</a>', '</picture></a>')}
-<p class="f-t">${u.beruf.map(b => `<span>${b}</span>`).join(' ')}</p>
+<p class="f-t"><img src="${up}img/beruf-${u.beruf[0]}.svg?v=${V(`img/beruf-${u.beruf[0]}.svg`)}" width="1955" height="${u.beruf[1]}" alt="${u.beruf[2]}" loading="lazy"></p>
 <div class="f-c"><h2>${u.contact}</h2><p>Elisabeth-Breuer-Straße 6<br>51065 ${u.city}</p><p><a href="tel:${TEL}">${PHONE}</a><br><a href="mailto:${MAIL}">${MAIL}</a></p></div>
 <div class="f-m"><h2>${u.messenger}</h2><ul><li><a href="${WA}">WhatsApp</a></li><li><a href="${TG}">Telegram</a></li></ul></div>
 <div class="f-n"><h2>${u.nav}</h2><ul>${nav.map(([p, t]) => `<li><a href="${href(p)}">${t}</a></li>`).join('')}</ul></div>

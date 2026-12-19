@@ -348,20 +348,17 @@ section{padding-block:var(--gap);position:relative}
   .offers article{padding:18px 20px 12px;gap:4px}
   .offers a{margin-top:2px;padding:10px 0}
 
-  /* Über mich: dunkle Fläche wie der Fuß, Wellenkanten, Leitsatz groß in Weiß und Orange */
-  .me-s{position:relative;background:var(--ink);color:#fff;padding-block:44px 92px}
-  .me-s::before,.me-s::after{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 48' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 8 120 6 190 24S320 44 390 20V48H0Z' fill='%2312302F'/%3E%3Cpath d='M0 28C60 6 120 4 190 22S320 42 390 18' fill='none' stroke='%23F8AB0F' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
-  .me-s::after{inset:auto 0 -1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 48' preserveAspectRatio='none'%3E%3Cpath d='M0 20C60 42 130 44 200 24S330 6 390 28V48H0Z' fill='%23E4FAF7'/%3E%3Cpath d='M0 18C60 40 130 42 200 22S330 4 390 26' fill='none' stroke='%2346F3DF' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-  section:has(+.me-s){padding-bottom:84px}
-  .me-s :focus-visible{outline-color:var(--t)}
+  /* Über mich: Überschrift mittig wie überall, Text auf honigfarbener Tafel mit den Linien des Logos in den Ecken */
   .me{display:block}
   .me>div:last-child{display:none}
-  .me h2{font-size:20px;color:var(--t);margin-bottom:12px}
-  .me .lead{font:600 31px/1.24 var(--serif);letter-spacing:-.008em;margin:0 0 20px}
+  .me>div:first-child{position:relative;isolation:isolate;padding:0 24px 74px}
+  .me>div:first-child::before{content:"";position:absolute;z-index:-1;inset:56px 0 0;border-radius:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120' fill='none' stroke-width='3.500'%3E%3Cg %3E%3Cpath d='M38 -4C50 22 62 30 84 34S128 48 154 82' stroke='%23fff'/%3E%3Cpath d='M58 -4C68 14 78 20 98 23S136 36 154 60' stroke='%2346F3DF'/%3E%3Cpath d='M78 -4C86 6 94 10 110 12S142 22 154 38' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E") 100% 0/150px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120' fill='none' stroke-width='3.500'%3E%3Cg transform='rotate(180 75 60)'%3E%3Cpath d='M38 -4C50 22 62 30 84 34S128 48 154 82' stroke='%23fff'/%3E%3Cpath d='M58 -4C68 14 78 20 98 23S136 36 154 60' stroke='%2346F3DF'/%3E%3Cpath d='M78 -4C86 6 94 10 110 12S142 22 154 38' stroke='%23fff'/%3E%3C/g%3E%3C/svg%3E") 0 100%/150px no-repeat,var(--a-mid)}
+  .me h2{height:56px;margin:0 -24px;text-align:center}
+  .me .lead{font:600 27px/1.26 var(--serif);letter-spacing:-.008em;margin:0 0 18px;padding-top:58px}
   .me .lead span{display:block;text-wrap:balance}
-  .me .lead span+span{color:var(--a);margin-top:6px}
+  .me .lead span+span{margin-top:8px}
   .me p:not(.lead){margin:0}
-  .me .link{display:block;margin-top:28px;padding:15px 24px;background:var(--a);color:var(--ink);border:0;border-radius:99px;text-align:center;text-decoration:none}
+  .me .link{display:block;margin-top:26px;padding:15px 20px;background:#fff;border:0;border-radius:99px;text-align:center;text-decoration:none}
   .me .link:active{background:var(--t)}
 
   /* Schlussband: Beige wie „Was ich anbiete“, Linien in Türkis statt Weiß */
@@ -378,8 +375,8 @@ section{padding-block:var(--gap);position:relative}
   .foot .logo img{display:block;width:100%;max-width:none;height:auto}
   .foot h2{font:600 19px/1.25 var(--serif);margin-bottom:8px}
   .foot .f-c h2,.foot .f-m h2,.foot .f-r h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-  .foot .f-t{display:block;margin:-14px 0 6px;font:500 18px/1.4 var(--serif)}
-  .foot .f-t span{display:block}
+  .foot .f-t{display:block;margin:-18px 0 8px}
+  .foot .f-t img{display:block;width:100%;height:auto;border-radius:0}
   .foot .f-c p{margin:0;line-height:1.45}
   .foot .f-c br+a{margin:0}
   .foot .f-c p:first-of-type,.foot .f-c a{padding:0 0 0 36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346F3DF' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 21.200s-6.700-6-6.700-11.200a6.700 6.700 0 0 1 13.400 0c0 5.200-6.700 11.200-6.700 11.200z'/%3E%3Ccircle cx='12' cy='10' r='2.400'/%3E%3C/svg%3E") 0 2px/22px 22px no-repeat}
@@ -407,5 +404,4 @@ section{padding-block:var(--gap);position:relative}
   .ic svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 }
 @media (max-width:374px){
-  .foot .f-t{font-size:16px}
 }
