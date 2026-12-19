@@ -358,6 +358,10 @@ section{padding-block:var(--gap);position:relative}
   .me .link{margin-top:22px;padding:12px 30px;border:2px solid var(--a);border-radius:99px;text-decoration:none}
   .me .link:active{background:var(--a)}
 
+  /* Schlussband: Beige wie „Was ich anbiete“, Linien in Türkis statt Weiß */
+  .band-t[aria-labelledby=start]{background:var(--a-soft)}
+  .band-t[aria-labelledby=start] .x{stroke:var(--t);opacity:1}
+
   /* Fuß: dunkler Abschluss mit Wellenkante, neues Logo, linksbündig gegliedert */
   .foot{position:relative;background:var(--ink);color:#fff;padding-block:34px 18px;font-size:16px}
   .foot::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 48' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 8 120 6 190 24S320 44 390 20V48H0Z' fill='%2312302F'/%3E%3Cpath d='M0 28C60 6 120 4 190 22S320 42 390 18' fill='none' stroke='%23F8AB0F' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
