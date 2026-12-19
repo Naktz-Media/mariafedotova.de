@@ -348,11 +348,11 @@ section{padding-block:var(--gap);position:relative}
   .offers article{padding:18px 20px 12px;gap:4px}
   .offers a{margin-top:2px;padding:10px 0}
 
-  /* Über mich: ruhig und mittig, kleines Wellenzeichen aus dem Logo */
+  /* Über mich: ruhig und mittig, Wellenzeichen aus dem ursprünglichen Logo */
   .me{display:block;text-align:center}
   .me>div:last-child{display:none}
   .me h2{margin-bottom:20px}
-  .me h2::after{content:"";display:block;width:96px;height:40px;margin:14px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 40' fill='none' stroke-width='3.500' stroke-linecap='round'%3E%3Cpath d='M4 10c12-9 24-9 36 0s24 9 36 0' transform='translate(0 0)' stroke='%2346F3DF'/%3E%3Cpath d='M4 20c12-9 24-9 36 0s24 9 36 0' transform='translate(8 0)' stroke='%23F8AB0F'/%3E%3Cpath d='M4 30c12-9 24-9 36 0s24 9 36 0' transform='translate(16 0)' stroke='%2346F3DF'/%3E%3C/svg%3E") 50%/contain no-repeat}
+  .me h2::after{content:"";display:block;width:116px;aspect-ratio:291/177;margin:16px auto 0;background:url(../img/welle.svg) 50%/contain no-repeat}
   .me .lead{font:500 22px/1.42 var(--serif);margin:0 0 16px}
   .me .lead span{display:block;text-wrap:balance}
   .me p:not(.lead){margin:0;text-wrap:pretty}
