@@ -122,7 +122,7 @@ const R = {
 <section class="tint-a" aria-labelledby="angebot"><div class="wrap"><h2 id="angebot" class="center">${u.offer}</h2><p class="center sub">${u.offerSub}</p>
 <div class="offers">${u.offers.map(([h, p], i) => `<article><h3>${h}</h3><p>${p}</p><a href="${c.href(['erstgespraech', 'paartherapie', 'kontakt'][i])}">${[u.cta, u.couplesLink, u.ask][i]}</a></article>`).join('')}</div></div></section>
 
-<section aria-labelledby="ueber"><div class="wrap split me"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h)}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
+<section class="me-s" aria-labelledby="ueber"><div class="wrap split me"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h).replace(/^(.+?\.) (.+)$/, '<span>$1</span> <span>$2</span>')}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
 <div>${c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF)}</div></div></section>
 ${google(c, sec[10])}
 ${stories(c, sec[10])}
@@ -225,6 +225,7 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
 ${logo(' loading="lazy"', 'logo-footer.svg" width="1180" height="920').replace('<img', `<picture><source media="(max-width:600px)" srcset="${up}img/logo-name.svg?v=${V('img/logo-name.svg')}" width="1955" height="276"><img`).replace('</a>', '</picture></a>')}
+<p class="f-t">${u.beruf.map(b => `<span>${b}</span>`).join(' ')}</p>
 <div class="f-c"><h2>${u.contact}</h2><p>Elisabeth-Breuer-Straße 6<br>51065 ${u.city}</p><p><a href="tel:${TEL}">${PHONE}</a><br><a href="mailto:${MAIL}">${MAIL}</a></p></div>
 <div class="f-m"><h2>${u.messenger}</h2><ul><li><a href="${WA}">WhatsApp</a></li><li><a href="${TG}">Telegram</a></li></ul></div>
 <div class="f-n"><h2>${u.nav}</h2><ul>${nav.map(([p, t]) => `<li><a href="${href(p)}">${t}</a></li>`).join('')}</ul></div>
