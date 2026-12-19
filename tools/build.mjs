@@ -122,7 +122,7 @@ const R = {
 <section class="tint-a" aria-labelledby="angebot"><div class="wrap"><h2 id="angebot" class="center">${u.offer}</h2><p class="center sub">${u.offerSub}</p>
 <div class="offers">${u.offers.map(([h, p], i) => `<article><h3>${h}</h3><p>${p}</p><a href="${c.href(['erstgespraech', 'paartherapie', 'kontakt'][i])}">${[u.cta, u.couplesLink, u.ask][i]}</a></article>`).join('')}</div></div></section>
 
-<section class="me-s" aria-labelledby="ueber"><div class="wrap split me"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h).replace(/^(.+?\.) (.+)$/, '<span>$1</span> <span>$2</span>')}</p>${P(aboutPs.at(-3))}<p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
+<section class="me-s" aria-labelledby="ueber"><div class="wrap split me"><div><h2 id="ueber">${u.about}</h2><p class="lead">${inline(ab[1].h).replace(/^(.+?\.) (.+)$/, '<span>$1</span> <span>$2</span>')}</p>${P(aboutPs.at(-3))}<ol class="weg">${u.weg.map(([h, s]) => `<li><h3>${h}</h3>${s ? `<p>${s}</p>` : P(aboutPs.at(-3))}</li>`).join('')}</ol><p><a class="link" href="${c.href('ueber-mich')}">${u.moreAbout}</a></p></div>
 <div>${c.img('maria-portrait', 700, 1400, 1400, 1091, u.alt.portrait, HALF)}</div></div></section>
 ${google(c, sec[10])}
 ${stories(c, sec[10])}
