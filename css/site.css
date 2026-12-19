@@ -310,11 +310,15 @@ section{padding-block:var(--gap);position:relative}
   .lines-band{height:84px;width:128px}
   /* Arbeit: Welle aus dem orangen Zitat ins Foto, Text und Schritte auf einem gemeinsamen Grund */
   section:has(>.work),.steps-sec{background:var(--t-soft)}
+  /* Orange Fläche samt Linien läuft bis unter die Welle, das Foto liegt mit gewellter Oberkante darüber */
+  .band:has(+section>.work){padding-bottom:108px}
+  .band+section:has(>.work){margin-top:-36px;background:linear-gradient(var(--t-soft),var(--t-soft)) 0 60px no-repeat}
+  .band+section>.work picture{display:block;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 36' preserveAspectRatio='none'%3E%3Cpath d='M0 14C70 30 130 6 200 5S340 30 390 18V36H0Z'/%3E%3C/svg%3E") 0 0/100% 36px no-repeat,linear-gradient(#000,#000) 0 35px/100% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
   section:has(>.work){padding-block:0 44px}
   .work{gap:18px}
   .work>div:first-child{position:relative;margin-inline:calc(50% - 50vw)}
   .work>div:first-child img{width:100%;aspect-ratio:390/344;object-fit:cover;border-radius:0}
-  .work>div:first-child::before,.work>div:first-child::after{content:"";position:absolute;inset:-1px 0 auto;height:36px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 36' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V18C340 30 270 4 200 5S70 30 0 14Z' fill='%23F8AB0F'/%3E%3Cpath d='M0 14C70 30 130 6 200 5S340 30 390 18' fill='none' stroke='%2346F3DF' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  .work>div:first-child::before,.work>div:first-child::after{content:"";position:absolute;inset:0 0 auto;height:36px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 36' preserveAspectRatio='none'%3E%3Cpath d='M0 14C70 30 130 6 200 5S340 30 390 18' fill='none' stroke='%2346F3DF' stroke-width='4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
   .work>div:first-child::after{inset:auto 0 -1px;height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 6 110 8 180 26S310 50 390 20V56H0Z' fill='%23E4FAF7'/%3E%3Cpath d='M0 30C60 6 110 8 180 26S310 50 390 20' fill='none' stroke='%23F8AB0F' stroke-width='4'/%3E%3Cpath d='M0 41C60 17 110 19 180 37S310 61 390 31' fill='none' stroke='%232FDCC8' stroke-width='3'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
   .side img,.split>div>img{aspect-ratio:3/2;object-fit:cover;object-position:50% 20%}
   .story{gap:26px}
